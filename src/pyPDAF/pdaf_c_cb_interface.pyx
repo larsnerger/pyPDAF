@@ -1,6 +1,7 @@
 import sys
 import numpy as np
 import warnings
+from pyPDAF.cfi_binding cimport CFI_cdesc_t, CFI_index_t, CFI_address
 
 # Helper functions to wrap the Fortran arrays given to the call-back
 # routines as numpy arrays without copying.
@@ -26,6 +27,65 @@ cdef inline object _asarray_1d_i(int* ptr, int n):
     if n <= 0:
         return np.zeros(0, dtype=np.intc)
     return np.asarray(<int[:n:1]> ptr, order="F")
+
+
+cdef object cfi_pointer_to_array_double(CFI_cdesc_t* desc, int rank):
+    """Create a numpy array for a Fortran POINTER array of type double
+
+    The array is a view of the Fortran memory (no copy). If the pointer
+    is not associated (base address NULL) or an extent is 0, an empty
+    array of the corresponding shape is returned.
+
+    Parameters
+    ----------
+    desc : CFI_cdesc_t*
+        Descriptor of the pointer array (established before the call to PDAF)
+    rank : int
+        Rank of the array (1, 2, or 3)
+    """
+    cdef CFI_index_t subscripts[3]
+    cdef CFI_index_t n[3]
+    cdef int i
+    cdef double* ptr
+    if desc.base_addr == NULL:
+        return np.zeros((0,) * rank, dtype=np.float64, order="F")
+    for i in range(rank):
+        n[i] = desc.dim[i].extent
+        subscripts[i] = desc.dim[i].lower_bound
+    if min([n[i] for i in range(rank)]) <= 0:
+        return np.zeros([max(n[i], 0) for i in range(rank)], dtype=np.float64, order="F")
+    ptr = <double*> CFI_address(desc, subscripts)
+    if rank == 1:
+        return np.asarray(<double[:n[0]:1]> ptr, order="F")
+    elif rank == 2:
+        return np.asarray(<double[:n[0]:1,:n[1]]> ptr, order="F")
+    else:
+        return np.asarray(<double[:n[0]:1,:n[1],:n[2]]> ptr, order="F")
+
+
+cdef object cfi_pointer_to_array_int(CFI_cdesc_t* desc, int rank):
+    """Create a numpy array for a Fortran POINTER array of type integer
+
+    See cfi_pointer_to_array_double.
+    """
+    cdef CFI_index_t subscripts[3]
+    cdef CFI_index_t n[3]
+    cdef int i
+    cdef int* ptr
+    if desc.base_addr == NULL:
+        return np.zeros((0,) * rank, dtype=np.intc, order="F")
+    for i in range(rank):
+        n[i] = desc.dim[i].extent
+        subscripts[i] = desc.dim[i].lower_bound
+    if min([n[i] for i in range(rank)]) <= 0:
+        return np.zeros([max(n[i], 0) for i in range(rank)], dtype=np.intc, order="F")
+    ptr = <int*> CFI_address(desc, subscripts)
+    if rank == 1:
+        return np.asarray(<int[:n[0]:1]> ptr, order="F")
+    elif rank == 2:
+        return np.asarray(<int[:n[0]:1,:n[1]]> ptr, order="F")
+    else:
+        return np.asarray(<int[:n[0]:1,:n[1],:n[2]]> ptr, order="F")
 
 cdef object add_obs_err_pdaf = None;
 cdef void c__add_obs_err_pdaf(int* step, int* dim_obs_p, double* c_p) noexcept with gil:

@@ -2,6 +2,7 @@ import sys
 import numpy as np
 cimport numpy as cnp
 from pyPDAF cimport pdaf_c_cb_interface as pdaf_cb
+from pyPDAF.cfi_binding cimport CFI_attribute_pointer
 from pyPDAF.cfi_binding cimport CFI_cdesc_t, CFI_address, CFI_index_t, CFI_establish
 from pyPDAF.cfi_binding cimport CFI_attribute_other, CFI_type_double, CFI_type_int
 from pyPDAF.cfi_binding cimport CFI_cdesc_rank1, CFI_cdesc_rank2, CFI_cdesc_rank3
@@ -68,16 +69,15 @@ def set_ens_pointer():
         Status flag
     """
     cdef CFI_cdesc_rank2 ens_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &ens_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 2, NULL)
     cdef int  status
     with nogil:
         c__pdaf_set_ens_pointer(<CFI_cdesc_t *> &ens_ptr_cfi, &status)
 
-    cdef CFI_index_t ens_ptr_subscripts[2]
-    ens_ptr_subscripts[0] = ens_ptr_cfi.dim[0].lower_bound
-    ens_ptr_subscripts[1] = ens_ptr_cfi.dim[1].lower_bound
-    cdef double * ens_ptr_ptr_np
-    ens_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &ens_ptr_cfi, ens_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] ens_ptr_np = np.asarray(<double [:ens_ptr_cfi.dim[0].extent:1,:ens_ptr_cfi.dim[1].extent]> ens_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] ens_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &ens_ptr_cfi, 2)
     return ens_ptr_np, status
 
 
@@ -333,17 +333,15 @@ def set_smoother_ens(int  maxlag):
         Status flag,
     """
     cdef CFI_cdesc_rank3 sens_point_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &sens_point_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 3, NULL)
     cdef int  status
     with nogil:
         c__pdaf_set_smootherens(<CFI_cdesc_t *> &sens_point_cfi, &maxlag, &status)
 
-    cdef CFI_index_t sens_point_subscripts[3]
-    sens_point_subscripts[0] = sens_point_cfi.dim[0].lower_bound
-    sens_point_subscripts[1] = sens_point_cfi.dim[1].lower_bound
-    sens_point_subscripts[2] = sens_point_cfi.dim[2].lower_bound
-    cdef double * sens_point_ptr_np
-    sens_point_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &sens_point_cfi, sens_point_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=3, mode="fortran", negative_indices=False, cast=False] sens_point_np = np.asarray(<double [:sens_point_cfi.dim[0].extent:1,:sens_point_cfi.dim[1].extent,:sens_point_cfi.dim[2].extent]> sens_point_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=3, mode="fortran", negative_indices=False, cast=False] sens_point_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &sens_point_cfi, 3)
     return sens_point_np, status
 
 

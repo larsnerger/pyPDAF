@@ -1,3 +1,9 @@
+from pyPDAF.cfi_binding cimport CFI_cdesc_t
+
+# Create numpy arrays for Fortran POINTER arrays returned by PDAF
+cdef object cfi_pointer_to_array_double(CFI_cdesc_t* desc, int rank)
+cdef object cfi_pointer_to_array_int(CFI_cdesc_t* desc, int rank)
+
 cdef void c__add_obs_err_pdaf(int* step, int* dim_obs_p, double* c_p) noexcept with gil;
 cdef object add_obs_err_pdaf;
 cdef void c__init_ens_pdaf(int* filtertype, int* dim_p, int* dim_ens,

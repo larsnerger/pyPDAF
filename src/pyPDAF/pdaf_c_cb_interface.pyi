@@ -992,7 +992,7 @@ def cvt_pdaf(iter: int, dim_p: int, dim_cvec: int,
     """
 
 def cvt_ens_pdaf(iter: int, dim_p: int, dim_ens: int, dim_cv_ens_p: int,
-                 v_p: np.ndarray, vv_p: np.ndarray) -> np.ndarray:
+                 ens_p: np.ndarray, v_p: np.ndarray, vv_p: np.ndarray) -> np.ndarray:
     r"""The control variable transformation involving ensembles.
 
     Here, this function performs :math:`\mathbf{U} \mathbf{v}` with

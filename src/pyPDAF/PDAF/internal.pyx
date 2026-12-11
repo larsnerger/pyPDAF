@@ -2,6 +2,7 @@ import sys
 import numpy as np
 cimport numpy as cnp
 from pyPDAF cimport pdaf_c_cb_interface as pdaf_cb
+from pyPDAF.cfi_binding cimport CFI_attribute_pointer
 from pyPDAF.cfi_binding cimport CFI_cdesc_t, CFI_address, CFI_index_t, CFI_establish
 from pyPDAF.cfi_binding cimport CFI_attribute_other, CFI_type_double, CFI_type_int
 from pyPDAF.cfi_binding cimport CFI_cdesc_rank1, CFI_cdesc_rank2, CFI_cdesc_rank3
@@ -9691,22 +9692,22 @@ def get_ensstats():
     For internal subroutines checking corresponding PDAF comments.
     """
     cdef CFI_cdesc_rank1 skew_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &skew_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 1, NULL)
     cdef CFI_cdesc_rank1 kurt_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &kurt_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 1, NULL)
     cdef int  status
     with nogil:
         c__pdaf_get_ensstats(<CFI_cdesc_t *> &skew_ptr_cfi, <CFI_cdesc_t *> &kurt_ptr_cfi, &status)
 
-    cdef CFI_index_t skew_ptr_subscripts[1]
-    skew_ptr_subscripts[0] = skew_ptr_cfi.dim[0].lower_bound
-    cdef double * skew_ptr_ptr_np
-    skew_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &skew_ptr_cfi, skew_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] skew_ptr_np = np.asarray(<double [:skew_ptr_cfi.dim[0].extent:1]> skew_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] skew_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &skew_ptr_cfi, 1)
 
-    cdef CFI_index_t kurt_ptr_subscripts[1]
-    kurt_ptr_subscripts[0] = kurt_ptr_cfi.dim[0].lower_bound
-    cdef double * kurt_ptr_ptr_np
-    kurt_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &kurt_ptr_cfi, kurt_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] kurt_ptr_np = np.asarray(<double [:kurt_ptr_cfi.dim[0].extent:1]> kurt_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] kurt_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &kurt_ptr_cfi, 1)
     return skew_ptr_np, kurt_ptr_np, status
 
 

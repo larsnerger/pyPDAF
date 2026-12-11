@@ -2,6 +2,7 @@ import sys
 import numpy as np
 cimport numpy as cnp
 from pyPDAF cimport pdaf_c_cb_interface as pdaf_cb
+from pyPDAF.cfi_binding cimport CFI_attribute_pointer
 from pyPDAF.cfi_binding cimport CFI_cdesc_t, CFI_address, CFI_index_t, CFI_establish
 from pyPDAF.cfi_binding cimport CFI_attribute_other, CFI_type_double, CFI_type_int
 from pyPDAF.cfi_binding cimport CFI_cdesc_rank1, CFI_cdesc_rank2, CFI_cdesc_rank3
@@ -139,16 +140,15 @@ def iau_set_pointer():
         Status flag
     """
     cdef CFI_cdesc_rank2 iau_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &iau_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 2, NULL)
     cdef int  flag
     with nogil:
         c__pdaf_iau_set_pointer(<CFI_cdesc_t *> &iau_ptr_cfi, &flag)
 
-    cdef CFI_index_t iau_ptr_subscripts[2]
-    iau_ptr_subscripts[0] = iau_ptr_cfi.dim[0].lower_bound
-    iau_ptr_subscripts[1] = iau_ptr_cfi.dim[1].lower_bound
-    cdef double * iau_ptr_ptr_np
-    iau_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &iau_ptr_cfi, iau_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] iau_ptr_np = np.asarray(<double [:iau_ptr_cfi.dim[0].extent:1,:iau_ptr_cfi.dim[1].extent]> iau_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] iau_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &iau_ptr_cfi, 2)
     return iau_ptr_np, flag
 
 
@@ -243,16 +243,15 @@ def iau_set_ens_pointer():
         Status flag
     """
     cdef CFI_cdesc_rank2 iau_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &iau_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 2, NULL)
     cdef int  flag
     with nogil:
         c__pdaf_iau_set_ens_pointer(<CFI_cdesc_t *> &iau_ptr_cfi, &flag)
 
-    cdef CFI_index_t iau_ptr_subscripts[2]
-    iau_ptr_subscripts[0] = iau_ptr_cfi.dim[0].lower_bound
-    iau_ptr_subscripts[1] = iau_ptr_cfi.dim[1].lower_bound
-    cdef double * iau_ptr_ptr_np
-    iau_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &iau_ptr_cfi, iau_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] iau_ptr_np = np.asarray(<double [:iau_ptr_cfi.dim[0].extent:1,:iau_ptr_cfi.dim[1].extent]> iau_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] iau_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &iau_ptr_cfi, 2)
     return iau_ptr_np, flag
 
 def iau_set_state_pointer():
@@ -281,13 +280,13 @@ def iau_set_state_pointer():
         Status flag
     """
     cdef CFI_cdesc_rank1 iau_x_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &iau_x_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 1, NULL)
     cdef int  flag
     with nogil:
         c__pdaf_iau_set_state_pointer(<CFI_cdesc_t *> &iau_x_ptr_cfi, &flag)
 
-    cdef CFI_index_t iau_x_ptr_subscripts[1]
-    iau_x_ptr_subscripts[0] = iau_x_ptr_cfi.dim[0].lower_bound
-    cdef double * iau_x_ptr_ptr_np
-    iau_x_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &iau_x_ptr_cfi, iau_x_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] iau_x_ptr_np = np.asarray(<double [:iau_x_ptr_cfi.dim[0].extent:1]> iau_x_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] iau_x_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &iau_x_ptr_cfi, 1)
     return iau_x_ptr_np, flag
