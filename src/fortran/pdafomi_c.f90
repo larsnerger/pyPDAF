@@ -10,6 +10,8 @@ contains
       integer(c_int), intent(in) :: n_obs
       n_obs_omi = n_obs
       if (.not. allocated(thisobs)) allocate(thisobs(n_obs))
+      ! Enlarge PDAF-OMI's internal array of observation types if needed
+      if (n_obs > 100) call PDAFomi_set_max_obstypes(n_obs)
    end subroutine c__PDAFomi_init
 
    SUBROUTINE c__PDAFomi_check_error(flag) bind(c)
@@ -552,4 +554,122 @@ contains
          distance, cradius_l, sradius_l, vdist)
 
    END SUBROUTINE c__PDAFomi_store_obs_l_index_vdist
+   SUBROUTINE c__PDAFomi_obs_op_select(i_obs, state_p, obs_f_all) bind(c)
+      ! index into observation arrays
+      INTEGER(c_int), INTENT(in) :: i_obs
+
+      ! PE-local model state (dim_p)
+      REAL(c_double), DIMENSION(:), INTENT(in) :: state_p
+      ! Full observed state for all observation types (nobs_f_all)
+      REAL(c_double), DIMENSION(:), INTENT(inout) :: obs_f_all
+
+
+      call PDAFomi_obs_op_select(thisobs(i_obs), state_p, obs_f_all)
+
+   END SUBROUTINE c__PDAFomi_obs_op_select
+
+   SUBROUTINE c__PDAFomi_get_dim_obs_l_iso(i_obs, locweight, cradius, sradius, cnt_obs_l_all) bind(c)
+      ! index into observation arrays
+      INTEGER(c_int), INTENT(in) :: i_obs
+
+      ! Type of localization function
+      INTEGER(c_int), INTENT(in) :: locweight
+      ! Localization cut-off radius
+      REAL(c_double), INTENT(in) :: cradius
+      ! Support radius of localization function
+      REAL(c_double), INTENT(in) :: sradius
+
+      ! Local dimension of current observation vector
+      INTEGER(c_int), INTENT(inout) :: cnt_obs_l_all
+
+
+      call PDAFomi_get_dim_obs_l_iso(thisobs(i_obs), locweight, cradius, sradius, cnt_obs_l_all)
+
+   END SUBROUTINE c__PDAFomi_get_dim_obs_l_iso
+
+   SUBROUTINE c__PDAFomi_get_dim_obs_l_noniso(i_obs, locweight, cradius, sradius, cnt_obs_l_all) bind(c)
+      ! index into observation arrays
+      INTEGER(c_int), INTENT(in) :: i_obs
+
+      ! Type of localization function
+      INTEGER(c_int), INTENT(in) :: locweight
+      ! Vector of localization cut-off radii
+      REAL(c_double), DIMENSION(:), INTENT(in) :: cradius
+      ! Vector of support radii of localization function
+      REAL(c_double), DIMENSION(:), INTENT(in) :: sradius
+
+      ! Local dimension of current observation vector
+      INTEGER(c_int), INTENT(inout) :: cnt_obs_l_all
+
+
+      call PDAFomi_get_dim_obs_l_noniso(thisobs(i_obs), locweight, cradius, sradius, cnt_obs_l_all)
+
+   END SUBROUTINE c__PDAFomi_get_dim_obs_l_noniso
+
+   SUBROUTINE c__PDAFomi_get_dim_obs_l_noniso_locweights(i_obs, locweights, cradius, sradius, cnt_obs_l_all) bind(c)
+      ! index into observation arrays
+      INTEGER(c_int), INTENT(in) :: i_obs
+
+      ! Types of localization function
+      INTEGER(c_int), DIMENSION(:), INTENT(in) :: locweights
+      ! Vector of localization cut-off radii
+      REAL(c_double), DIMENSION(:), INTENT(in) :: cradius
+      ! Vector of support radii of localization function
+      REAL(c_double), DIMENSION(:), INTENT(in) :: sradius
+
+      ! Local dimension of current observation vector
+      INTEGER(c_int), INTENT(inout) :: cnt_obs_l_all
+
+
+      call PDAFomi_get_dim_obs_l_noniso_locweights(thisobs(i_obs), locweights, cradius, sradius, cnt_obs_l_all)
+
+   END SUBROUTINE c__PDAFomi_get_dim_obs_l_noniso_locweights
+
+   SUBROUTINE c__PDAFomi_set_localize_iso(i_obs, locweight, cradius, sradius) bind(c)
+      ! index into observation arrays
+      INTEGER(c_int), INTENT(in) :: i_obs
+
+      ! Type of localization function
+      INTEGER(c_int), INTENT(in) :: locweight
+      ! Localization cut-off radius
+      REAL(c_double), INTENT(in) :: cradius
+      ! Support radius of localization function
+      REAL(c_double), INTENT(in) :: sradius
+
+
+      call PDAFomi_set_localize_iso(thisobs(i_obs), locweight, cradius, sradius)
+
+   END SUBROUTINE c__PDAFomi_set_localize_iso
+
+   SUBROUTINE c__PDAFomi_set_localize_noniso(i_obs, locweight, cradius, sradius) bind(c)
+      ! index into observation arrays
+      INTEGER(c_int), INTENT(in) :: i_obs
+
+      ! Type of localization function
+      INTEGER(c_int), INTENT(in) :: locweight
+      ! Vector of localization cut-off radii
+      REAL(c_double), DIMENSION(:), INTENT(in) :: cradius
+      ! Vector of support radii of localization function
+      REAL(c_double), DIMENSION(:), INTENT(in) :: sradius
+
+
+      call PDAFomi_set_localize_noniso(thisobs(i_obs), locweight, cradius, sradius)
+
+   END SUBROUTINE c__PDAFomi_set_localize_noniso
+
+   SUBROUTINE c__PDAFomi_set_localize_noniso_locweights(i_obs, locweights, cradius, sradius) bind(c)
+      ! index into observation arrays
+      INTEGER(c_int), INTENT(in) :: i_obs
+
+      ! Types of localization function
+      INTEGER(c_int), DIMENSION(:), INTENT(in) :: locweights
+      ! Vector of localization cut-off radii
+      REAL(c_double), DIMENSION(:), INTENT(in) :: cradius
+      ! Vector of support radii of localization function
+      REAL(c_double), DIMENSION(:), INTENT(in) :: sradius
+
+
+      call PDAFomi_set_localize_noniso_locweights(thisobs(i_obs), locweights, cradius, sradius)
+
+   END SUBROUTINE c__PDAFomi_set_localize_noniso_locweights
 end module pdafomi_c

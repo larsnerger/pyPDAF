@@ -8,6 +8,11 @@ from ._pdaf_c import print_version, configinfo_filters, options_filters,\
                      local_weight, local_weights, print_filter_types, \
                      print_da_types, print_info, reset_forget, sample_ens, \
                      get_fcst_info, generate_rndvec, flush_fortran_stdout
+from ._pdaf_c import PDAF_DA_SEIK, PDAF_DA_ENKF, PDAF_DA_LSEIK, \
+                     PDAF_DA_ETKF, PDAF_DA_LETKF, PDAF_DA_ESTKF, \
+                     PDAF_DA_LESTKF, PDAF_DA_LENKF, PDAF_DA_NETF, \
+                     PDAF_DA_LNETF, PDAF_DA_LKNETF, PDAF_DA_PF, \
+                     PDAF_DA_ENSRF, PDAF_DA_GENOBS, PDAF_DA_3DVAR
 from .setter import set_comm_pdaf, set_debug_flag, set_ens_pointer, \
                                set_iparam, set_memberid, set_offline_mode, \
                                set_rparam, genobs_set_rparam, set_seedset, \

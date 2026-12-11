@@ -7,6 +7,31 @@ from pyPDAF.cfi_binding cimport CFI_attribute_other, CFI_type_double, CFI_type_i
 from pyPDAF.cfi_binding cimport CFI_cdesc_rank1, CFI_cdesc_rank2, CFI_cdesc_rank3
 
 
+# Identifiers of the DA methods (PDAF_DA_* parameters of the Fortran
+# module PDAF_DA). The values are obtained from the PDAF library at import
+# time, so that they are always consistent with the compiled PDAF.
+cdef int _da_ids[15]
+c__pdaf_get_da_ids(&_da_ids[0], &_da_ids[1], &_da_ids[2], &_da_ids[3],
+                   &_da_ids[4], &_da_ids[5], &_da_ids[6], &_da_ids[7],
+                   &_da_ids[8], &_da_ids[9], &_da_ids[10], &_da_ids[11],
+                   &_da_ids[12], &_da_ids[13], &_da_ids[14])
+PDAF_DA_SEIK = _da_ids[0]
+PDAF_DA_ENKF = _da_ids[1]
+PDAF_DA_LSEIK = _da_ids[2]
+PDAF_DA_ETKF = _da_ids[3]
+PDAF_DA_LETKF = _da_ids[4]
+PDAF_DA_ESTKF = _da_ids[5]
+PDAF_DA_LESTKF = _da_ids[6]
+PDAF_DA_LENKF = _da_ids[7]
+PDAF_DA_NETF = _da_ids[8]
+PDAF_DA_LNETF = _da_ids[9]
+PDAF_DA_LKNETF = _da_ids[10]
+PDAF_DA_PF = _da_ids[11]
+PDAF_DA_ENSRF = _da_ids[12]
+PDAF_DA_GENOBS = _da_ids[13]
+PDAF_DA_3DVAR = _da_ids[14]
+
+
 def flush_fortran_stdout():
     """flush_fortran_stdout() -> None
 
@@ -884,6 +909,11 @@ def print_filter_types(int  verbose):
     - PDAF_DA_GENOBS
     - PDAF_DA_3DVAR
 
+    These identifiers are also available as integer constants with the
+    same names in ``pyPDAF`` and ``pyPDAF.PDAF`` (e.g.
+    ``pyPDAF.PDAF_DA_LESTKF``); their values are taken from the PDAF
+    library at import time.
+
     Parameters
     ----------
     verbose : int
@@ -926,6 +956,11 @@ def print_da_types(int  verbose):
     - PDAF_DA_LKNETF
     - PDAF_DA_GENOBS
     - PDAF_DA_3DVAR
+
+    These identifiers are also available as integer constants with the
+    same names in ``pyPDAF`` and ``pyPDAF.PDAF`` (e.g.
+    ``pyPDAF.PDAF_DA_LESTKF``); their values are taken from the PDAF
+    library at import time.
 
     Parameters
     ----------

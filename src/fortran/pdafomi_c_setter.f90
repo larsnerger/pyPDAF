@@ -172,4 +172,25 @@ contains
 
    END SUBROUTINE c__PDAFomi_set_searchtype
 
+   SUBROUTINE c__PDAFomi_set_obs_op_type(i_obs, obs_op_type) bind(c)
+      ! index into observation arrays
+      INTEGER(c_int), INTENT(in) :: i_obs
+
+      ! Type of observation operator used in PDAFomi_obs_op_select
+      INTEGER(c_int), INTENT(in) :: obs_op_type
+
+
+      call PDAFomi_set_obs_op_type(thisobs(i_obs), obs_op_type)
+
+   END SUBROUTINE c__PDAFomi_set_obs_op_type
+
+   SUBROUTINE c__PDAFomi_set_max_obstypes(nobstypes) bind(c)
+      ! Maximum number of observation types
+      INTEGER(c_int), INTENT(in) :: nobstypes
+
+
+      call PDAFomi_set_max_obstypes(nobstypes)
+
+   END SUBROUTINE c__PDAFomi_set_max_obstypes
+
 END MODULE pdafomi_c_setter

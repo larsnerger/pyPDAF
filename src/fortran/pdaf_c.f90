@@ -466,6 +466,37 @@ contains
 
    END SUBROUTINE c__PDAF_print_DA_types
 
+   !> Return the identifiers of the DA methods (PDAF_DA_* parameters
+   !! of module PDAF_DA). Used by pyPDAF to provide these constants
+   !! with values that are consistent with the PDAF library.
+   SUBROUTINE c__PDAF_get_da_ids(seik, enkf, lseik, etkf, letkf, estkf, &
+      lestkf, lenkf, netf, lnetf, lknetf, pf, ensrf, genobs, var3d) bind(c)
+      use PDAF_DA, only: PDAF_DA_SEIK, PDAF_DA_ENKF, PDAF_DA_LSEIK, &
+         PDAF_DA_ETKF, PDAF_DA_LETKF, PDAF_DA_ESTKF, PDAF_DA_LESTKF, &
+         PDAF_DA_LENKF, PDAF_DA_NETF, PDAF_DA_LNETF, PDAF_DA_LKNETF, &
+         PDAF_DA_PF, PDAF_DA_ENSRF, PDAF_DA_GENOBS, PDAF_DA_3DVAR
+      implicit none
+      INTEGER(c_int), INTENT(out) :: seik, enkf, lseik, etkf, letkf, &
+         estkf, lestkf, lenkf, netf, lnetf, lknetf, pf, ensrf, genobs, var3d
+
+      seik   = PDAF_DA_SEIK
+      enkf   = PDAF_DA_ENKF
+      lseik  = PDAF_DA_LSEIK
+      etkf   = PDAF_DA_ETKF
+      letkf  = PDAF_DA_LETKF
+      estkf  = PDAF_DA_ESTKF
+      lestkf = PDAF_DA_LESTKF
+      lenkf  = PDAF_DA_LENKF
+      netf   = PDAF_DA_NETF
+      lnetf  = PDAF_DA_LNETF
+      lknetf = PDAF_DA_LKNETF
+      pf     = PDAF_DA_PF
+      ensrf  = PDAF_DA_ENSRF
+      genobs = PDAF_DA_GENOBS
+      var3d  = PDAF_DA_3DVAR
+
+   END SUBROUTINE c__PDAF_get_da_ids
+
    SUBROUTINE c__PDAF_print_info(printtype) bind(c)
       ! Type of screen output:
       INTEGER(c_int), INTENT(in) :: printtype

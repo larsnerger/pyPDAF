@@ -15,7 +15,10 @@ from ._pdafomi_c import init, check_error, gather_obs, \
                         set_localize_covar_noniso_locweights, \
                         set_domain_limits, \
                         get_domain_limits_unstr, store_obs_l_index, \
-                        store_obs_l_index_vdist
+                        store_obs_l_index_vdist, obs_op_select, \
+                        get_dim_obs_l_iso, get_dim_obs_l_noniso, \
+                        get_dim_obs_l_noniso_locweights, set_localize_iso, \
+                        set_localize_noniso, set_localize_noniso_locweights
 from .diag import set_obs_diag, diag_dimobs, diag_get_hx, diag_get_hxmean, \
                   diag_get_ivar, diag_get_obs, diag_nobstypes, \
                   diag_obs_rmsd, diag_stats, diag_rmsd, \
@@ -24,4 +27,4 @@ from .setter import set_doassim, set_disttype, set_ncoord, \
                     set_obs_err_type, set_use_global_obs, \
                     set_inno_omit, set_inno_omit_ivar, \
                     set_id_obs_p, set_icoeff_p, set_domainsize, set_name, \
-                    set_searchtype
+                    set_searchtype, set_obs_op_type, set_max_obstypes

@@ -79,6 +79,11 @@ cdef extern void c__pdaf_print_filter_types(
 cdef extern void c__pdaf_print_da_types(
     int* verbose) noexcept nogil;
 
+cdef extern void c__pdaf_get_da_ids(int* seik, int* enkf, int* lseik,
+    int* etkf, int* letkf, int* estkf, int* lestkf, int* lenkf, int* netf,
+    int* lnetf, int* lknetf, int* pf, int* ensrf, int* genobs,
+    int* var3d) noexcept nogil;
+
 cdef extern void c__pdaf_print_info(
     int* printtype) noexcept nogil;
 

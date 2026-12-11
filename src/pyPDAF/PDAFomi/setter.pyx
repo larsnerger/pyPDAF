@@ -430,3 +430,47 @@ def set_searchtype(int stype, int sortdir):
     """
     with nogil:
         c__pdafomi_set_searchtype(&stype, &sortdir)
+
+
+def set_obs_op_type(int  i_obs, int  obs_op_type):
+    r"""set_obs_op_type(i_obs: int, obs_op_type: int) -> None
+
+    Set the type of observation operator applied by :func:`pyPDAF.PDAFomi.obs_op_select`.
+
+    This is usually called in the user-supplied function `py__init_dim_obs_pdaf`
+    of the observation type.
+
+    Parameters
+    ----------
+    i_obs : int
+        index of observation type
+    obs_op_type : int
+        Type of observation operator (default: 1):
+            - 1: grid point values (:func:`pyPDAF.PDAFomi.obs_op_gridpoint`)
+            - 2: average over grid points (:func:`pyPDAF.PDAFomi.obs_op_gridavg`)
+            - 3: linear interpolation (:func:`pyPDAF.PDAFomi.obs_op_interp_lin`)
+            - 4: gather only, i.e. observed state is already computed (`PDAFomi_obs_op_gatheronly`)
+            - 5: externally computed observed ensemble (:func:`pyPDAF.PDAFomi.obs_op_extern`)
+    """
+    with nogil:
+        c__pdafomi_set_obs_op_type(&i_obs, &obs_op_type)
+
+
+def set_max_obstypes(int  nobstypes):
+    r"""set_max_obstypes(nobstypes: int) -> None
+
+    Set the maximum number of observation types.
+
+    PDAF-OMI allocates its internal array of observation types with
+    a default size of 100. This function allows one to increase it.
+    It has to be called before the observations are first gathered.
+    :func:`pyPDAF.PDAFomi.init` calls it automatically if
+    the number of observation types exceeds 100.
+
+    Parameters
+    ----------
+    nobstypes : int
+        Maximum number of observation types
+    """
+    with nogil:
+        c__pdafomi_set_max_obstypes(&nobstypes)

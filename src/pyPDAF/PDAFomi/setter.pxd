@@ -33,3 +33,8 @@ cdef extern void c__pdafomi_set_name(int* i_obs, char* obsname) noexcept nogil;
 
 cdef extern void c__pdafomi_set_searchtype(int* stype,
     int* sortdir) noexcept nogil;
+
+cdef extern void c__pdafomi_set_obs_op_type(int* i_obs,
+    int* obs_op_type) noexcept nogil;
+
+cdef extern void c__pdafomi_set_max_obstypes(int* nobstypes) noexcept nogil;

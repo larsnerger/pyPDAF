@@ -3,6 +3,24 @@ from typing import Tuple, Callable, Any
 import numpy as np
 from numpy.typing import NDArray
 
+# Identifiers of the DA methods (PDAF_DA_* parameters of the Fortran
+# module PDAF_DA); values are taken from the PDAF library at import time.
+PDAF_DA_SEIK: int
+PDAF_DA_ENKF: int
+PDAF_DA_LSEIK: int
+PDAF_DA_ETKF: int
+PDAF_DA_LETKF: int
+PDAF_DA_ESTKF: int
+PDAF_DA_LESTKF: int
+PDAF_DA_LENKF: int
+PDAF_DA_NETF: int
+PDAF_DA_LNETF: int
+PDAF_DA_LKNETF: int
+PDAF_DA_PF: int
+PDAF_DA_ENSRF: int
+PDAF_DA_GENOBS: int
+PDAF_DA_3DVAR: int
+
 
 def flush_fortran_stdout():
     """Flush the Fortran standard output buffer.
@@ -795,11 +813,11 @@ def print_filter_types(verbose: int) -> None:
 
 
 def print_da_types(verbose: int) -> None:
-    """Print PDAF timing and memory information.
+    """Print the list of available named DA method types and their IDs.
 
-    Wrapper of the Fortran routine ``PDAF_print_info(printtype)``. Prints
-    aggregated timing information and/or memory usage depending on
-    ``printtype``. Call this near the end of your DA program.
+    Wrapper of the Fortran routine ``PDAF_print_DA_types(verbose)``.
+    The identifiers are also available as constants ``PDAF_DA_SEIK``,
+    ``PDAF_DA_LETKF``, ... in ``pyPDAF`` and ``pyPDAF.PDAF``.
 
     Parameters
     ----------
