@@ -221,6 +221,7 @@ EXPORTS
     c__pdaf3_put_state_ensrf
     c__pdaf_seik_uinv
     c__pdaf_print_da_types
+    c__pdaf_get_da_ids
     c__pdaf_iau_update_inc
     c__pdaf3_assim_offline_en3dvar_estkf
     c__pdaf_lnetf_memtime
@@ -671,3 +672,20 @@ EXPORTS
     c__pdaf_timeit
     c__pdaf_alloc_sens
     c__pdaf_alloc_bias
+    c__pdaflocal_set_coords_p
+    c__pdaflocal_set_n_domains
+    c__pdaflocal_set_domain
+    c__pdaflocal_set_offset_map
+    c__pdaflocal_clear_offset_map
+    c__pdaflocal_set_debug_domain
+    c__pdaflocal_init_n_domains_cb
+    c__pdaflocal_init_dim_l_cb
+    c__pdafomi_set_obs_op_type
+    c__pdafomi_set_max_obstypes
+    c__pdafomi_obs_op_select
+    c__pdafomi_get_dim_obs_l_iso
+    c__pdafomi_get_dim_obs_l_noniso
+    c__pdafomi_get_dim_obs_l_noniso_locweights
+    c__pdafomi_set_localize_iso
+    c__pdafomi_set_localize_noniso
+    c__pdafomi_set_localize_noniso_locweights

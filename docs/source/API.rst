@@ -99,6 +99,77 @@ Top-level utilities
    pyPDAF.flush_fortran_stdout
    pyPDAF.global_except_hook
 
+DA method identifiers
+^^^^^^^^^^^^^^^^^^^^^
+
+The integer identifiers of the DA methods, used e.g. for ``filtertype`` in
+:func:`pyPDAF.init`, are provided as constants with the same names as the
+``PDAF_DA_*`` parameters of the Fortran module ``PDAF``. Their values are
+obtained from the PDAF library when pyPDAF is imported, so they are always
+consistent with the compiled PDAF. They are available both as
+``pyPDAF.PDAF_DA_*`` and ``pyPDAF.PDAF.PDAF_DA_*``:
+
+.. code-block:: python
+
+   import pyPDAF
+   filtertype = pyPDAF.PDAF_DA_LESTKF
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 10 60
+
+   * - Constant
+     - Value
+     - DA method
+   * - ``PDAF_DA_SEIK``
+     - 1
+     - SEIK
+   * - ``PDAF_DA_ENKF``
+     - 2
+     - EnKF
+   * - ``PDAF_DA_LSEIK``
+     - 3
+     - local SEIK
+   * - ``PDAF_DA_ETKF``
+     - 4
+     - ETKF
+   * - ``PDAF_DA_LETKF``
+     - 5
+     - local ETKF
+   * - ``PDAF_DA_ESTKF``
+     - 6
+     - ESTKF
+   * - ``PDAF_DA_LESTKF``
+     - 7
+     - local ESTKF
+   * - ``PDAF_DA_LENKF``
+     - 8
+     - local EnKF (covariance localisation)
+   * - ``PDAF_DA_NETF``
+     - 9
+     - NETF
+   * - ``PDAF_DA_LNETF``
+     - 10
+     - local NETF
+   * - ``PDAF_DA_LKNETF``
+     - 11
+     - local hybrid Kalman-nonlinear ensemble transform filter (LKNETF)
+   * - ``PDAF_DA_PF``
+     - 12
+     - particle filter
+   * - ``PDAF_DA_ENSRF``
+     - 13
+     - EnSRF / EAKF (serial observation processing)
+   * - ``PDAF_DA_GENOBS``
+     - 100
+     - observation generation (twin experiments)
+   * - ``PDAF_DA_3DVAR``
+     - 200
+     - 3D-Var methods (3D-Var, 3D-EnVar, hybrid 3D-Var)
+
+The list of methods and identifiers of the linked PDAF library can be
+printed with :func:`pyPDAF.PDAF.print_da_types`.
+
 ``pyPDAF.PDAF`` Utilities and Legacy Interface
 ----------------------------------------------
 
@@ -312,6 +383,8 @@ Observation storage and metadata
    pyPDAF.PDAFomi.set_domainsize
    pyPDAF.PDAFomi.set_name
    pyPDAF.PDAFomi.set_searchtype
+   pyPDAF.PDAFomi.set_obs_op_type
+   pyPDAF.PDAFomi.set_max_obstypes
 
 Interpolation coefficients
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -335,6 +408,7 @@ Observation operators
    :recursive:
 
    pyPDAF.PDAFomi.obs_op_gridpoint
+   pyPDAF.PDAFomi.obs_op_select
    pyPDAF.PDAFomi.obs_op_gridavg
    pyPDAF.PDAFomi.obs_op_extern
    pyPDAF.PDAFomi.obs_op_interp_lin
@@ -352,6 +426,9 @@ Local observations and localisation
    pyPDAF.PDAFomi.init_dim_obs_l_iso
    pyPDAF.PDAFomi.init_dim_obs_l_noniso
    pyPDAF.PDAFomi.init_dim_obs_l_noniso_locweights
+   pyPDAF.PDAFomi.get_dim_obs_l_iso
+   pyPDAF.PDAFomi.get_dim_obs_l_noniso
+   pyPDAF.PDAFomi.get_dim_obs_l_noniso_locweights
    pyPDAF.PDAFomi.observation_localization_weights
    pyPDAF.PDAFomi.set_dim_obs_l
    pyPDAF.PDAFomi.set_localization
@@ -359,6 +436,9 @@ Local observations and localisation
    pyPDAF.PDAFomi.set_localize_covar_iso
    pyPDAF.PDAFomi.set_localize_covar_noniso
    pyPDAF.PDAFomi.set_localize_covar_noniso_locweights
+   pyPDAF.PDAFomi.set_localize_iso
+   pyPDAF.PDAFomi.set_localize_noniso
+   pyPDAF.PDAFomi.set_localize_noniso_locweights
    pyPDAF.PDAFomi.set_domain_limits
    pyPDAF.PDAFomi.get_domain_limits_unstr
    pyPDAF.PDAFomi.store_obs_l_index
@@ -394,6 +474,14 @@ Observation diagnostics
    pyPDAF.PDAFlocal.set_indices
    pyPDAF.PDAFlocal.set_increment_weights
    pyPDAF.PDAFlocal.clear_increment_weights
+   pyPDAF.PDAFlocal.set_coords_p
+   pyPDAF.PDAFlocal.set_n_domains
+   pyPDAF.PDAFlocal.set_domain
+   pyPDAF.PDAFlocal.set_offset_map
+   pyPDAF.PDAFlocal.clear_offset_map
+   pyPDAF.PDAFlocal.set_debug_domain
+   pyPDAF.PDAFlocal.pdaf_init_n_domains_cb
+   pyPDAF.PDAFlocal.pdaf_init_dim_l_cb
 
 ``pyPDAF.PDAFlocalomi``
 -----------------------

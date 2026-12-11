@@ -514,8 +514,16 @@ internal functionss.
 ## pyPDAF.PDAFlocal
 ### pyPDAF.PDAFlocal._pdaflocal_c
     - pyPDAF.PDAFlocal._pdaflocal_c.clear_increment_weights
+    - pyPDAF.PDAFlocal._pdaflocal_c.clear_offset_map
+    - pyPDAF.PDAFlocal._pdaflocal_c.pdaf_init_dim_l_cb
+    - pyPDAF.PDAFlocal._pdaflocal_c.pdaf_init_n_domains_cb
+    - pyPDAF.PDAFlocal._pdaflocal_c.set_coords_p
+    - pyPDAF.PDAFlocal._pdaflocal_c.set_debug_domain
+    - pyPDAF.PDAFlocal._pdaflocal_c.set_domain
     - pyPDAF.PDAFlocal._pdaflocal_c.set_increment_weights
     - pyPDAF.PDAFlocal._pdaflocal_c.set_indices
+    - pyPDAF.PDAFlocal._pdaflocal_c.set_n_domains
+    - pyPDAF.PDAFlocal._pdaflocal_c.set_offset_map
 
 ### pyPDAF.PDAFlocal.assim
     - pyPDAF.PDAFlocal.assim.assimilate_en3dvar_lestkf
@@ -566,6 +574,9 @@ internal functionss.
     - pyPDAF.PDAFomi._pdafomi_c.check_error
     - pyPDAF.PDAFomi._pdafomi_c.gather_obs
     - pyPDAF.PDAFomi._pdafomi_c.gather_obsstate
+    - pyPDAF.PDAFomi._pdafomi_c.get_dim_obs_l_iso
+    - pyPDAF.PDAFomi._pdafomi_c.get_dim_obs_l_noniso
+    - pyPDAF.PDAFomi._pdafomi_c.get_dim_obs_l_noniso_locweights
     - pyPDAF.PDAFomi._pdafomi_c.get_domain_limits_unstr
     - pyPDAF.PDAFomi._pdafomi_c.get_interp_coeff_lin
     - pyPDAF.PDAFomi._pdafomi_c.get_interp_coeff_lin1d
@@ -582,6 +593,7 @@ internal functionss.
     - pyPDAF.PDAFomi._pdafomi_c.obs_op_gridavg
     - pyPDAF.PDAFomi._pdafomi_c.obs_op_gridpoint
     - pyPDAF.PDAFomi._pdafomi_c.obs_op_interp_lin
+    - pyPDAF.PDAFomi._pdafomi_c.obs_op_select
     - pyPDAF.PDAFomi._pdafomi_c.observation_localization_weights
     - pyPDAF.PDAFomi._pdafomi_c.set_debug_flag
     - pyPDAF.PDAFomi._pdafomi_c.set_dim_obs_l
@@ -591,6 +603,9 @@ internal functionss.
     - pyPDAF.PDAFomi._pdafomi_c.set_localize_covar_iso
     - pyPDAF.PDAFomi._pdafomi_c.set_localize_covar_noniso
     - pyPDAF.PDAFomi._pdafomi_c.set_localize_covar_noniso_locweights
+    - pyPDAF.PDAFomi._pdafomi_c.set_localize_iso
+    - pyPDAF.PDAFomi._pdafomi_c.set_localize_noniso
+    - pyPDAF.PDAFomi._pdafomi_c.set_localize_noniso_locweights
     - pyPDAF.PDAFomi._pdafomi_c.set_obs_diag
     - pyPDAF.PDAFomi._pdafomi_c.store_obs_l_index
     - pyPDAF.PDAFomi._pdafomi_c.store_obs_l_index_vdist
@@ -743,7 +758,9 @@ internal functionss.
     - pyPDAF.PDAFomi.setter.set_id_obs_p
     - pyPDAF.PDAFomi.setter.set_inno_omit
     - pyPDAF.PDAFomi.setter.set_inno_omit_ivar
+    - pyPDAF.PDAFomi.setter.set_max_obstypes
     - pyPDAF.PDAFomi.setter.set_name
     - pyPDAF.PDAFomi.setter.set_ncoord
     - pyPDAF.PDAFomi.setter.set_obs_err_type
+    - pyPDAF.PDAFomi.setter.set_obs_op_type
     - pyPDAF.PDAFomi.setter.set_use_global_obs

@@ -93,7 +93,6 @@ class PDAFsystem:
         self.local.local_filter = lfilter == 1
         # set local domain on each model process
         if self.local.local_filter:
-            pyPDAF.PDAFomi.init_local()
             self.local.set_lim_coords(self.model_ens.nx_p, self.model_ens.ny_p, self.pe)
 
         # PDAF distribute the initial ensemble to model field
