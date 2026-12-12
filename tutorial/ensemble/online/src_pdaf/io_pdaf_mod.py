@@ -1,0 +1,272 @@
+"""File reading and output for PDAF
+
+This module provides the routines for reading the ensemble
+and the covariance matrix information and for writing the
+ensemble mean state, the ensemble states, and the variance fields.
+
+__Revision history:__
+* 2026-11 - Python version of the PDAF tutorial code (ensemble/online)
+* Later revisions - see repository log
+"""
+import os
+
+import numpy as np
+
+import parallel_pdaf_mod as ppm      # Parallelization variables
+import statevector_pdaf_mod as sv    # State vector variables
+import model_pdaf_mod as model       # Model variables
+
+write_state: bool = True       # Whether to write ensemble mean state
+write_ens: bool = False        # Whether to write ensemble states
+write_var: bool = False        # Whether to write variance state
+
+file_covar: str = ''           # Path and name of covariance matrix file
+path_ini: str = ''             # Path for input files
+
+
+def read_ensstate_pdaf(member: int, state_p: np.ndarray) -> None:
+    """Read state vector of an ensemble member from model output files
+
+    Routine to read the fields into a state vector from the ensemble.
+    The state vector is filled in place.
+
+    The functionality is specific for the 2D domain of the example
+    model. Each ensemble member is stored in a separate file.
+
+    Parameters
+    ----------
+    member : int
+        Ensemble member index (starting from 1)
+    state_p : ndarray
+        Process-local state vector
+    """
+
+    # *** Read fields
+
+    for sfield in sv.sfields:
+        filename = os.path.join(path_ini, f'ens{sfield.fname}_{member:02d}.txt')
+
+        field = np.loadtxt(filename)
+        state_p[sfield.off : sfield.off + sfield.dim] = field.ravel(order='F')
+
+
+def read_state_pdaf(state_p: np.ndarray) -> None:
+    """Read fields into state vector from a model output file
+
+    The state vector is filled in place.
+
+    The functionality is specific for the 2D domain of the example
+    model.
+
+    Parameters
+    ----------
+    state_p : ndarray
+        Process-local state vector
+    """
+
+    # *** Read fields
+
+    for sfield in sv.sfields:
+        filename = os.path.join(path_ini, f'state{sfield.fname}_ini.txt')
+
+        field = np.loadtxt(filename)
+        state_p[sfield.off : sfield.off + sfield.dim] = field.ravel(order='F')
+
+
+def write_pdaf(step: int, dim_p: int, dim_ens: int, state_p: np.ndarray,
+               ens_p: np.ndarray, variance_p: np.ndarray) -> None:
+    """Write fields from state vector
+
+    Routine collecting the writing of the ensemble mean state,
+    the ensemble states, and the variance fields. This routine
+    sets the file name and then calls the actual output routine.
+
+    The functionality is specific for the 2D domain of the example
+    model by assuming that each field is stored in a separate file.
+
+    Parameters
+    ----------
+    step : int
+        Current time step (negative for call after forecast)
+    dim_p : int
+        Process-local state dimension
+    dim_ens : int
+        Size of state ensemble
+    state_p : ndarray
+        Process-local forecast/analysis state
+    ens_p : ndarray
+        Process-local state ensemble
+    variance_p : ndarray
+        Process-local variance vector
+    """
+
+    # **********************
+    # *** INITIALIZATION ***
+    # **********************
+
+    if step == 0:
+        anastr = 'ini'
+    elif step < 0:
+        anastr = 'for'
+    else:
+        anastr = 'ana'
+
+    # Set string for time step
+    stepstr = f'{abs(step):02d}'
+
+
+    # *******************
+    # *** File output ***
+    # *******************
+
+    # *** Write ensemble mean state fields ***
+
+    if write_state:
+        for sfield in sv.sfields:
+            # Set file name
+            filename = f'state{sfield.fname}_step{stepstr}_{anastr}.txt'
+
+            # Call generic writing routine
+            write_field_pdaf(step, filename,
+                             state_p[sfield.off : sfield.off + sfield.dim])
+
+    # *** Write ensemble state fields ***
+
+    if write_ens:
+        for member in range(1, dim_ens + 1):
+            for sfield in sv.sfields:
+                # Set file name
+                filename = f'ens{sfield.fname}_{member:02d}_step{stepstr}_{anastr}.txt'
+
+                # Call generic writing routine
+                write_field_pdaf(step, filename,
+                                 ens_p[sfield.off : sfield.off + sfield.dim, member - 1])
+
+    # *** Write ensemble variance fields ***
+
+    if write_var:
+        for sfield in sv.sfields:
+            # Set file name
+            filename = f'variance{sfield.fname}_step{stepstr}_{anastr}.txt'
+
+            # Call generic writing routine
+            write_field_pdaf(step, filename,
+                             variance_p[sfield.off : sfield.off + sfield.dim])
+
+
+def write_field_pdaf(step: int, filename: str, fieldvec: np.ndarray) -> None:
+    """Write a single field
+
+    This routine writes a field from the 2D tutorial model.
+    It gets the field in form of a vector, e.g. a part of a
+    state vector and writes this into a 2D array assuming
+    the ordering used in the state vector (y-index running fastest).
+
+    Parameters
+    ----------
+    step : int
+        Current time step (negative for call after forecast)
+    filename : str
+        Name of output file
+    fieldvec : ndarray
+        Vector holding a single model field
+    """
+
+    # *******************
+    # *** File output ***
+    # *******************
+
+    if ppm.myproc_assim == 0:
+        field = fieldvec.reshape((model.ny, model.nx), order='F')
+        np.savetxt(filename, field)
+
+
+def read_covar_pdaf(dim_ens: int, state_p: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Read covariance matrix information
+
+    Routine to read the EOFs from a covariance matrix file
+    and the related singular values. The mean state is
+    stored in state_p.
+
+    The functionality is specific for the 2D domain of the example
+    model since the covariance matrix file contains the fields
+    as 2D arrays. The file is a netCDF file, so that the
+    Python package netCDF4 is required.
+
+    Parameters
+    ----------
+    dim_ens : int
+        Ensemble size
+    state_p : ndarray
+        Process-local mean state (filled in place)
+
+    Returns
+    -------
+    eofs_p : ndarray
+        Process-local EOFs, shape (dim_p, dim_ens-1)
+    svals : ndarray
+        Singular values
+    """
+    import netCDF4
+
+    if ppm.myproc_assim == 0:
+        print(f'model-PDAF     --- read covariance information from {file_covar}')
+
+    eofs_p = np.zeros((len(state_p), dim_ens - 1), order='F')
+
+    with netCDF4.Dataset(file_covar, 'r') as ncfile:
+
+        # Read rank stored in file
+        rank_file = len(ncfile.dimensions['rank'])
+
+        # Check consistency of dimensions
+        if rank_file < dim_ens - 1:
+            # *** Rank stored in file is smaller than requested EOF rank ***
+            print('Rank stored in file is smaller than requested EOF rank', flush=True)
+            import pyPDAF
+            pyPDAF.PDAF.abort(1)
+
+        # *** Read singular values
+        svals = np.array(ncfile['sigma'][:dim_ens - 1], dtype=float)
+
+        # +++ Note on ordering:
+        # +++ In the netCDF file a field has the dimensions (nx, ny)
+        # +++ (in C order, with ny running fastest). Thus ravel() provides
+        # +++ the same ordering as in the state vector.
+
+        for sfield in sv.sfields:
+            # Read mean state
+            state_p[sfield.off : sfield.off + sfield.dim] = \
+                np.asarray(ncfile['mean' + sfield.fname][:, :]).ravel()
+
+            # Read eofs
+            for j in range(dim_ens - 1):
+                eofs_p[sfield.off : sfield.off + sfield.dim, j] = \
+                    np.asarray(ncfile['u_svd' + sfield.fname][j, :, :]).ravel()
+
+    return eofs_p, svals
+
+
+def read_mean_covar_pdaf(state_p: np.ndarray) -> None:
+    """Read mean state from covariance matrix file
+
+    Routine to read the mean state variable from the
+    file holding the covariance matrix. The state vector
+    is filled in place.
+
+    The file is a netCDF file, so that the Python package
+    netCDF4 is required.
+
+    Parameters
+    ----------
+    state_p : ndarray
+        Process-local mean state
+    """
+    import netCDF4
+
+    with netCDF4.Dataset(file_covar, 'r') as ncfile:
+
+        # Read mean state
+        for sfield in sv.sfields:
+            state_p[sfield.off : sfield.off + sfield.dim] = \
+                np.asarray(ncfile['mean' + sfield.fname][:, :]).ravel()
