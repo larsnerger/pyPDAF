@@ -9,7 +9,7 @@ def assimilate(py__collect_state_pdaf:Callable,
                py__init_dim_l_pdaf:Callable,
                py__init_dim_obs_l_pdaf:Callable,
                py__prepoststep_pdaf:Callable,
-               py__next_observation_pdaf:Callable, outflag:int) -> int:
+               py__next_observation_pdaf:Callable) -> int:
     r"""Online ensemble filters and smoothers except for 3DVars for a single DA step
     using diagnoal observation error covariance matrix.
 
@@ -74,8 +74,6 @@ def assimilate(py__collect_state_pdaf:Callable,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -85,7 +83,7 @@ def assimilate(py__collect_state_pdaf:Callable,
 
 def assim_offline(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable,
     py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable,
-    py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable, outflag:int) -> int:
+    py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable) -> int:
     r"""Offline ensemble filters and smoothers except for 3DVars for a single DA step
     using diagnoal observation error covariance matrix.
 
@@ -148,8 +146,6 @@ def assim_offline(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -162,7 +158,7 @@ def assimilate_3dvar_all(py__collect_state_pdaf: Callable, py__distribute_state_
     py__cvt_adj_ens_pdaf: Callable, py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable,
     py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable, py__init_n_domains_p_pdaf: Callable,
     py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable,
-    py__next_observation_pdaf: Callable, outflag:int) -> int:
+    py__next_observation_pdaf: Callable) -> int:
     r"""Online assimilation for all types of 3DVar DA for a single DA step
     using diagonal observation error covariance matrix.
 
@@ -282,8 +278,6 @@ def assimilate_3dvar_all(py__collect_state_pdaf: Callable, py__distribute_state_
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -412,7 +406,7 @@ def assimilate_local_nondiagr(py__collect_state_pdaf: Callable,
     py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable,
     py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable,
     py__prodrinva_l_pdaf: Callable, py__prepoststep_pdaf: Callable,
-    py__next_observation_pdaf: Callable, outflag: int) -> int:
+    py__next_observation_pdaf: Callable) -> int:
     r"""Online assimilation of domain local filters for a single DA step
     using non-diagnoal observation error covariance matrix.
 
@@ -465,8 +459,6 @@ def assimilate_local_nondiagr(py__collect_state_pdaf: Callable,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -537,7 +529,7 @@ def assimilate_lnetf_nondiagr(py__collect_state_pdaf: Callable,
     py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable,
     py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable,
     py__likelihood_l_pdaf: Callable, py__prepoststep_pdaf: Callable,
-    py__next_observation_pdaf: Callable, outflag:int) -> int:
+    py__next_observation_pdaf: Callable) -> int:
     r"""Online assimilation of LNETF for a single DA step using
     non-diagnoal observation error covariance matrix.
 
@@ -591,8 +583,6 @@ def assimilate_lnetf_nondiagr(py__collect_state_pdaf: Callable,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -606,7 +596,7 @@ def assimilate_lknetf_nondiagr(py__collect_state_pdaf: Callable,
     py__init_dim_obs_l_pdaf: Callable, py__prodrinva_l_pdaf: Callable,
     py__prodrinva_hyb_l_pdaf: Callable, py__likelihood_l_pdaf: Callable,
     py__likelihood_hyb_l_pdaf: Callable, py__prepoststep_pdaf: Callable,
-    py__next_observation_pdaf: Callable, outflag: int) -> int:
+    py__next_observation_pdaf: Callable) -> int:
     r"""Online assimilation of LKNETF for a single DA step using
     non-diagonal observation error covariance matrix.
 
@@ -677,8 +667,6 @@ def assimilate_lknetf_nondiagr(py__collect_state_pdaf: Callable,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -1016,7 +1004,7 @@ def assimilate_en3dvar_lestkf_nondiagr(py__collect_state_pdaf: Callable,
     py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable, py__prodrinva_l_pdaf: Callable,
     py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable,
     py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable,
-    py__next_observation_pdaf:Callable, outflag:int) -> int:
+    py__next_observation_pdaf:Callable) -> int:
     r"""3DEnVar for a single DA step where the ensemble anomaly
     is generated by LESTKF using non-diagonal observation
     error covariance matrix.
@@ -1092,8 +1080,6 @@ def assimilate_en3dvar_lestkf_nondiagr(py__collect_state_pdaf: Callable,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -1191,7 +1177,7 @@ def assimilate_hyb3dvar_lestkf_nondiagr(py__collect_state_pdaf: Callable,
     py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable,
     py__obs_op_adj_pdaf: Callable, py__prodrinva_l_pdaf: Callable, py__init_n_domains_p_pdaf: Callable,
     py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable,
-    py__next_observation_pdaf: Callable, outflag:int) -> int:
+    py__next_observation_pdaf: Callable) -> int:
     r"""Hybrid 3DEnVar for a single DA step
     using non-diagonal observation error covariance matrix.
 
@@ -1287,8 +1273,6 @@ def assimilate_hyb3dvar_lestkf_nondiagr(py__collect_state_pdaf: Callable,
     py__next_observation_pdaf : Callable
         Provide information on next forecast
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -1921,8 +1905,6 @@ def assim_offline_en3dvar_lestkf_nondiagr(py__init_dim_obs_pdaf:Callable,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -2108,8 +2090,6 @@ def assim_offline_hyb3dvar_lestkf_nondiagr(py__init_dim_obs_pdaf:Callable,
     py__next_observation_pdaf : Callable
         Provide information on next forecast
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -2119,7 +2099,7 @@ def assim_offline_hyb3dvar_lestkf_nondiagr(py__init_dim_obs_pdaf:Callable,
 
 def generate_obs(py__collect_state_pdaf:Callable, py__distribute_state_pdaf:Callable,
     py__init_dim_obs_pdaf:Callable, py__obs_op_pdaf:Callable, py__get_obs_f_pdaf:Callable,
-    py__prepoststep_pdaf:Callable, py__next_observation_pdaf:Callable, outflag:int) -> int:
+    py__prepoststep_pdaf:Callable, py__next_observation_pdaf:Callable) -> int:
     """Generation of synthetic observations based on
     given error statistics and observation operator.
 
@@ -2159,8 +2139,6 @@ def generate_obs(py__collect_state_pdaf:Callable, py__distribute_state_pdaf:Call
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -2214,9 +2192,7 @@ def prepost(
     py__collect_state_pdaf: Callable,
     py__distribute_state_pdaf: Callable,
     py__prepoststep_pdaf: Callable,
-    py__next_observation_pdaf: Callable,
-    outflag: int
-) -> int:
+    py__next_observation_pdaf: Callable) -> int:
     """Run PDAF3 pre/post processing in an externally managed model loop.
 
     This wrapper calls PDAF3's pre/post helper without running a full analysis
@@ -2240,8 +2216,6 @@ def prepost(
         Callback that returns the number of model steps until the next
         observation time. See
         :func:`pyPDAF.pdaf_c_cb_interface.c__next_observation_pdaf`.
-    outflag : int
-        PDAF status flag supplied to the routine.
 
     Returns
     -------
@@ -2249,7 +2223,7 @@ def prepost(
         Updated PDAF status flag.
     """
 
-def prepost_offline(py__prepoststep_pdaf: Callable, outflag: int) -> int:
+def prepost_offline(py__prepoststep_pdaf: Callable) -> int:
     """Run PDAF3 offline pre/post processing.
 
     This helper is the offline variant of :func:`prepost`. It only requires
@@ -2261,11 +2235,986 @@ def prepost_offline(py__prepoststep_pdaf: Callable, outflag: int) -> int:
     py__prepoststep_pdaf : Callable
         Callback executed before or after PDAF processing.
         See :func:`pyPDAF.pdaf_c_cb_interface.c__prepoststep_pdaf`.
-    outflag : int
-        PDAF status flag supplied to the routine.
 
     Returns
     -------
     outflag : int
         Updated PDAF status flag.
+    """
+
+
+def assimilate_3dvar(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable,
+    py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__cvt_pdaf: Callable,
+    py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable,
+    py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable) -> int:
+    """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
+
+    PDAF-OMI modules require fewer user-supplied functions
+    and improved efficiency.
+
+    3DVar DA for a single step without OMI.
+    When 3DVar is used, the background error covariance matrix
+    has to be modelled for cotrol variable
+    transformation. This is a deterministic filtering
+    scheme so no ensemble and
+    parallelisation is needed.
+    This function should be called at each model time step.
+
+    The function is a combination of
+    :func:`pyPDAF.PDAF.put_state_3dvar`
+    and :func:`pyPDAF.PDAF.get_state`.
+
+    User-supplied functions are executed in the following sequence:
+        1. py__collect_state_pdaf
+        2. py__prepoststep_state_pdaf
+        3. py__init_dim_obs_pdaf
+        4. py__obs_op_pdaf
+        5. py__init_obs_pdaf
+        6. Iterative optimisation:
+            1. py__cvt_pdaf
+            2. py__obs_op_lin_pdaf
+            3. py__prodRinvA_pdaf
+            4. py__obs_op_adj_pdaf
+            5. py__cvt_adj_pdaf
+            6. core DA algorithm
+        7. py__cvt_pdaf
+        8. py__prepoststep_state_pdaf
+        9. py__distribute_state_pdaf
+        10. py__next_observation_pdaf
+
+    .. deprecated:: 1.0.0
+
+       This function is replaced by :func:`pyPDAF.PDAF.omi_assimilate_3dvar`
+       and :func:`pyPDAF.PDAF.omi_assimilate_3dvar_nondiagR`
+
+    Parameters
+    ----------
+    py__collect_state_pdaf : Callable
+        Routine to collect a state vector
+
+    py__distribute_state_pdaf : Callable
+        Routine to distribute a state vector
+
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    py__next_observation_pdaf : Callable
+        Provide information on next forecast
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assimilate_en3dvar(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable,
+    py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__cvt_ens_pdaf: Callable,
+    py__cvt_adj_ens_pdaf: Callable, py__obs_op_lin_pdaf: Callable,
+    py__obs_op_adj_pdaf: Callable, py__init_n_domains_p_pdaf: Callable,
+    py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable,
+    py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable) -> int:
+    """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
+
+    Parameters
+    ----------
+    py__collect_state_pdaf : Callable
+        Routine to collect a state vector
+
+    py__distribute_state_pdaf : Callable
+        Routine to distribute a state vector
+
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__init_n_domains_p_pdaf : Callable
+        Provide number of local analysis domains
+
+    py__init_dim_l_pdaf : Callable
+        Init state dimension for local ana. domain
+
+    py__init_dim_obs_l_pdaf : Callable
+        Initialize local dimimension of obs. vector
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    py__next_observation_pdaf : Callable
+        Provide information on next forecast
+
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assimilate_en3dvar_estkf(py__collect_state_pdaf: Callable,
+    py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable,
+    py__obs_op_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable,
+    py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable,
+    py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable) -> int:
+    """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
+
+    PDAF-OMI modules require fewer user-supplied functions
+    and improved efficiency.
+
+    3DEnVar for a single DA step.
+    The background error covariance matrix is estimated
+    by an ensemble.
+    The 3DEnVar only calculates the analysis of the ensemble mean.
+    An ESTKF is used along with 3DEnVar
+    to generate ensemble perturbations.
+    This function should be called at each model time step.
+
+    The function is a combination of
+    :func:`pyPDAF.PDAF.put_state_en3dvar_estkf`
+    and :func:`pyPDAF.PDAF.get_state`.
+
+    User-supplied functions are executed in the following sequence:
+        1. py__collect_state_pdaf
+        2. py__prepoststep_state_pdaf
+        3. py__init_dim_obs_pdaf
+        4. py__obs_op_pdaf
+        5. py__init_obs_pdaf
+        6. the iterative optimisation:
+            1. py__cvt_ens_pdaf
+            2. py__obs_op_lin_pdaf
+            3. py__prodRinvA_pdaf
+            4. py__obs_op_adj_pdaf
+            5. py__cvt_adj_ens_pdaf
+            6. core 3DEnVar algorithm
+        7. py__cvt_ens_pdaf
+        8. ESTKF:
+            1. py__init_dim_obs_pdaf
+            2. py__obs_op_pdaf (for ensemble mean)
+            3. py__init_obs_pdaf
+            4. py__obs_op_pdaf (for each ensemble member)
+            5. py__init_obsvar_pdaf
+               (only relevant for adaptive
+               forgetting factor schemes)
+            6. py__prodRinvA_pdaf
+            7. core ESTKF algorithm
+        9. py__prepoststep_state_pdaf
+        10. py__distribute_state_pdaf
+        11. py__next_observation_pdaf
+
+    .. deprecated:: 1.0.0
+
+       This function is replaced by
+       :func:`pyPDAF.PDAF.omi_assimilate_en3dvar_estkf`
+       and :func:`pyPDAF.PDAF.omi_assimilate_en3dvar_estkf_nondiagR`
+
+    Parameters
+    ----------
+    py__collect_state_pdaf : Callable
+        Routine to collect a state vector
+
+    py__distribute_state_pdaf : Callable
+        Routine to distribute a state vector
+
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    py__next_observation_pdaf : Callable
+        Provide information on next forecast
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assimilate_en3dvar_lestkf(py__collect_state_pdaf: Callable,
+    py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable,
+    py__obs_op_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable,
+    py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable,
+    py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable,
+    py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable,
+    py__next_observation_pdaf: Callable) -> int:
+    """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
+
+    PDAF-OMI modules require fewer user-supplied functions
+    and improved efficiency.
+
+    3DEnVar for a single DA step where the ensemble anomaly
+    is generated by LESTKF.
+    The background error covariance matrix is
+    estimated by ensemble.
+    The 3DEnVar only calculates the analysis of the ensemble mean.
+    An LESTKF is used to generate ensemble perturbations.
+    This function should be called at each model time step.
+
+    The function is a combination of
+    :func:`pyPDAF.PDAF.put_state_en3dvar_lestkf`
+    and :func:`pyPDAF.PDAF.get_state`.
+
+    User-supplied functions are executed in the following sequence:
+        1. py__collect_state_pdaf
+        2. py__prepoststep_state_pdaf
+        3. py__init_dim_obs_pdaf
+        4. py__obs_op_pdaf
+        5. py__init_obs_pdaf
+        6. Starting the iterative optimisation:
+            1. py__cvt_ens_pdaf
+            2. py__obs_op_lin_pdaf
+            3. py__prodRinvA_pdaf
+            4. py__obs_op_adj_pdaf
+            5. py__cvt_adj_ens_pdaf
+            6. core DA algorithm
+        7. py__cvt_ens_pdaf
+        8. Perform LESTKF:
+            1. py__init_n_domains_p_pdaf
+            2. py__init_dim_obs_pdaf
+            3. py__obs_op_pdaf
+               (for each ensemble member)
+            4. py__init_obs_pdaf
+               (if global adaptive forgetting factor is used
+               `type_forget=1` in :func:`pyPDAF.PDAF.init`)
+            5. py__init_obsvar_pdaf
+               (if global adaptive forgetting factor is used)
+            6. loop over each local domain:
+                1. py__init_dim_l_pdaf
+                2. py__init_dim_obs_l_pdaf
+                3. py__g2l_state_pdaf
+                4. py__g2l_obs_pdaf
+                   (localise mean ensemble in observation space)
+                5. py__init_obs_l_pdaf
+                6. py__g2l_obs_pdaf
+                   (localise each ensemble member
+                   in observation space)
+                7. py__init_obsvar_l_pdaf
+                   (only called if local
+                   adaptive forgetting factor
+                   `type_forget=2` is used)
+                8. py__prodRinvA_l_pdaf
+                9. core DA algorithm
+                10. py__l2g_state_pdaf
+        9. py__prepoststep_state_pdaf
+        10. py__distribute_state_pdaf
+        11. py__next_observation_pdaf
+
+    .. deprecated:: 1.0.0
+
+       This function is replaced by
+       :func:`pyPDAF.PDAF.localomi_assimilate_en3dvar_lestkf`
+       and
+       :func:`pyPDAF.PDAF.localomi_assimilate_en3dvar_lestkf_nondiagR`
+
+    Parameters
+    ----------
+    py__collect_state_pdaf : Callable
+        Routine to collect a state vector
+
+    py__distribute_state_pdaf : Callable
+        Routine to distribute a state vector
+
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__init_n_domains_p_pdaf : Callable
+        Provide number of local analysis domains
+
+    py__init_dim_l_pdaf : Callable
+        Init state dimension for local ana. domain
+
+    py__init_dim_obs_l_pdaf : Callable
+        Initialize local dimimension of obs. vector
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    py__next_observation_pdaf : Callable
+        Provide information on next forecast
+
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assimilate_hyb3dvar(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable,
+    py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__cvt_ens_pdaf: Callable,
+    py__cvt_adj_ens_pdaf: Callable, py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable,
+    py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable,
+    py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable,
+    py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable,
+    py__next_observation_pdaf: Callable) -> int:
+    """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
+
+    Parameters
+    ----------
+    py__collect_state_pdaf : Callable
+        Routine to collect a state vector
+
+    py__distribute_state_pdaf : Callable
+        Routine to distribute a state vector
+
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__cvt_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__init_n_domains_p_pdaf : Callable
+        Provide number of local analysis domains
+
+    py__init_dim_l_pdaf : Callable
+        Init state dimension for local ana. domain
+
+    py__init_dim_obs_l_pdaf : Callable
+        Initialize local dimimension of obs. vector
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    py__next_observation_pdaf : Callable
+        Provide information on next forecast
+
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assimilate_hyb3dvar_estkf(py__collect_state_pdaf: Callable,
+    py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable,
+    py__obs_op_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable,
+    py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable,
+    py__obs_op_adj_pdaf: Callable, py__prepoststep_pdaf: Callable,
+    py__next_observation_pdaf: Callable) -> int:
+    """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
+
+    PDAF-OMI modules require fewer user-supplied functions
+    and improved efficiency.
+
+    Hybrid 3DEnVar for a single DA step where
+    the background error covariance is hybridised by
+    a static background error covariance,
+    and a flow-dependent background error covariance
+    estimated from ensemble.
+    The 3DVar generates an ensemble mean and
+    the ensemble perturbation is generated by
+    ESTKF in this implementation.
+    This function should be called at each model time step.
+
+    The function is a combination of
+    :func:`pyPDAF.PDAF.put_state_hyb3dvar_estkf`
+    and :func:`pyPDAF.PDAF.get_state`.
+
+    User-supplied functions are executed in the following sequence:
+        1. py__collect_state_pdaf
+        2. py__prepoststep_state_pdaf
+        3. py__init_dim_obs_pdaf
+        4. py__obs_op_pdaf
+        5. py__init_obs_pdaf
+        6. the iterative optimisation:
+            1. py__cvt_pdaf
+            2. py__cvt_ens_pdaf
+            3. py__obs_op_lin_pdaf
+            4. py__prodRinvA_pdaf
+            5. py__obs_op_adj_pdaf
+            6. py__cvt_adj_pdaf
+            7. py__cvt_adj_ens_pdaf
+            8. core 3DEnVar algorithm
+        7. py__cvt_pdaf
+        8. py__cvt_ens_pdaf
+        9. Perform ESTKF:
+            1. py__init_dim_obs_pdaf
+            2. py__obs_op_pdaf
+               (for ensemble mean)
+            3. py__init_obs_pdaf
+            4. py__obs_op_pdaf
+               (for each ensemble member)
+            5. py__init_obsvar_pdaf
+               (only relevant for adaptive
+               forgetting factor schemes)
+            6. py__prodRinvA_pdaf
+            7. core ESTKF algorithm
+        10. py__prepoststep_state_pdaf
+        11. py__distribute_state_pdaf
+        12. py__next_observation_pdaf
+
+    .. deprecated:: 1.0.0
+
+       This function is replaced by
+       :func:`pyPDAF.PDAF.omi_assimilate_hyb3dvar_estkf` and
+       :func:`pyPDAF.PDAF.omi_assimilate_hyb3dvar_estkf_nondiagR`.
+
+    Parameters
+    ----------
+    py__collect_state_pdaf : Callable
+        Routine to collect a state vector
+
+    py__distribute_state_pdaf : Callable
+        Routine to distribute a state vector
+
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__cvt_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    py__next_observation_pdaf : Callable
+        Provide information on next forecast
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assimilate_hyb3dvar_lestkf(py__collect_state_pdaf: Callable,
+    py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable,
+    py__obs_op_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable,
+    py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable,
+    py__obs_op_adj_pdaf: Callable, py__init_n_domains_p_pdaf: Callable,
+    py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable,
+    py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable) -> int:
+    """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
+
+    PDAF-OMI modules require fewer user-supplied functions
+    and improved efficiency.
+
+    Hybrid 3DEnVar for a single DA step where
+    the background error covariance is hybridised by
+    a static background error covariance,
+    and a flow-dependent background error covariance
+    estimated from ensemble.
+    The 3DVar generates an ensemble mean and
+    the ensemble perturbation is generated by
+    LESTKF in this implementation.
+    This function should be called at each model time step.
+
+    The function is a combination of
+    :func:`pyPDAF.PDAF.put_state_hyb3dvar_lestkf`
+    and :func:`pyPDAF.PDAF.get_state`.
+
+    User-supplied functions are executed in the following sequence:
+        1. py__collect_state_pdaf
+        2. py__prepoststep_state_pdaf
+        3. py__init_dim_obs_pdaf
+        4. py__obs_op_pdaf
+        5. py__init_obs_pdaf
+        6. The iterative optimisation:
+            1. py__cvt_pdaf
+            2. py__cvt_ens_pdaf
+            3. py__obs_op_lin_pdaf
+            4. py__prodRinvA_pdaf
+            5. py__obs_op_adj_pdaf
+            6. py__cvt_adj_pdaf
+            7. py__cvt_adj_ens_pdaf
+            8. core DA algorithm
+        7. py__cvt_pdaf
+        8. py__cvt_ens_pdaf
+        9. Perform LESTKF:
+            1. py__init_n_domains_p_pdaf
+            2. py__init_dim_obs_pdaf
+            3. py__obs_op_pdaf
+               (for each ensemble member)
+            4. py__init_obs_pdaf
+               (if global adaptive forgetting factor
+               `type_forget=1` in :func:`pyPDAF.PDAF.init`)
+            5. py__init_obsvar_pdaf
+               (if global adaptive forgetting factor is used)
+            6. loop over each local domain:
+                1. py__init_dim_l_pdaf
+                2. py__init_dim_obs_l_pdaf
+                3. py__g2l_state_pdaf
+                4. py__g2l_obs_pdaf
+                   (localise mean ensemble in observation space)
+                5. py__init_obs_l_pdaf
+                6. py__g2l_obs_pdaf
+                   (localise each ensemble member
+                   in observation space)
+                7. py__init_obsvar_l_pdaf
+                   (only called if local adaptive forgetting
+                   factor `type_forget=2` is used)
+                8. py__prodRinvA_l_pdaf
+                9. core DA algorithm
+                10. py__l2g_state_pdaf
+        10. py__prepoststep_state_pdaf
+        11. py__distribute_state_pdaf
+        12. py__next_observation_pdaf
+
+    .. deprecated:: 1.0.0
+
+       This function is replaced by
+       :func:`pyPDAF.PDAF.localomi_assimilate_hyb3dvar_lestkf`
+       and
+       :func:`pyPDAF.PDAF.localomi_assimilate_hyb3dvar_lestkf_nondiagR`
+
+    Parameters
+    ----------
+    py__collect_state_pdaf : Callable
+        Routine to collect a state vector
+
+    py__distribute_state_pdaf : Callable
+        Routine to distribute a state vector
+
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__cvt_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__init_n_domains_p_pdaf : Callable
+        Provide number of local analysis domains
+
+    py__init_dim_l_pdaf : Callable
+        Init state dimension for local ana. domain
+
+    py__init_dim_obs_l_pdaf : Callable
+        Initialize local dimimension of obs. vector
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    py__next_observation_pdaf : Callable
+        Provide information on next forecast
+
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assim_offline_3dvar(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable,
+    py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable,
+    py__obs_op_adj_pdaf: Callable, py__prepoststep_pdaf: Callable) -> int:
+    """Checking the corresponding PDAF documentation in https://pdaf.awi.de
+    For internal subroutines checking corresponding PDAF comments.
+
+    Parameters
+    ----------
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    outflag : int
+        Status flag
+    """
+
+
+def assim_offline_en3dvar(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable,
+    py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__obs_op_lin_pdaf: Callable,
+    py__obs_op_adj_pdaf: Callable, py__init_n_domains_p_pdaf: Callable,
+    py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable,
+    py__prepoststep_pdaf: Callable) -> int:
+    """Checking the corresponding PDAF documentation in https://pdaf.awi.de
+    For internal subroutines checking corresponding PDAF comments.
+
+    Parameters
+    ----------
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__init_n_domains_p_pdaf : Callable
+        Provide number of local analysis domains
+
+    py__init_dim_l_pdaf : Callable
+        Init state dimension for local ana. domain
+
+    py__init_dim_obs_l_pdaf : Callable
+        Initialize local dimimension of obs. vector
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    outflag : int
+        Status flag
+    """
+
+
+def assim_offline_en3dvar_estkf(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable,
+    py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__obs_op_lin_pdaf: Callable,
+    py__obs_op_adj_pdaf: Callable, py__prepoststep_pdaf: Callable) -> int:
+    """Checking the corresponding PDAF documentation in https://pdaf.awi.de
+    For internal subroutines checking corresponding PDAF comments.
+
+    Parameters
+    ----------
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    outflag : int
+        Status flag
+    """
+
+
+def assim_offline_en3dvar_lestkf(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable,
+    py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__obs_op_lin_pdaf: Callable,
+    py__obs_op_adj_pdaf: Callable, py__init_n_domains_p_pdaf: Callable,
+    py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable,
+    py__prepoststep_pdaf: Callable) -> int:
+    """Checking the corresponding PDAF documentation in https://pdaf.awi.de
+    For internal subroutines checking corresponding PDAF comments.
+
+    Parameters
+    ----------
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__init_n_domains_p_pdaf : Callable
+        Provide number of local analysis domains
+
+    py__init_dim_l_pdaf : Callable
+        Init state dimension for local ana. domain
+
+    py__init_dim_obs_l_pdaf : Callable
+        Initialize local dimimension of obs. vector
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assim_offline_hyb3dvar(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable,
+    py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__cvt_pdaf: Callable,
+    py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable,
+    py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable,
+    py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable) -> int:
+    """Checking the corresponding PDAF documentation in https://pdaf.awi.de
+    For internal subroutines checking corresponding PDAF comments.
+
+    Parameters
+    ----------
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__cvt_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__init_n_domains_p_pdaf : Callable
+        Provide number of local analysis domains
+
+    py__init_dim_l_pdaf : Callable
+        Init state dimension for local ana. domain
+
+    py__init_dim_obs_l_pdaf : Callable
+        Initialize local dimimension of obs. vector
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assim_offline_hyb3dvar_estkf(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable,
+    py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__cvt_pdaf: Callable,
+    py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable,
+    py__prepoststep_pdaf: Callable) -> int:
+    """Checking the corresponding PDAF documentation in https://pdaf.awi.de
+    For internal subroutines checking corresponding PDAF comments.
+
+    Parameters
+    ----------
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__cvt_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    Returns
+    -------
+    outflag : int
+        Status flag
+    """
+
+
+def assim_offline_hyb3dvar_lestkf(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable,
+    py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__cvt_pdaf: Callable,
+    py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable,
+    py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable,
+    py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable) -> int:
+    """Checking the corresponding PDAF documentation in https://pdaf.awi.de
+    For internal subroutines checking corresponding PDAF comments.
+
+    Parameters
+    ----------
+    py__init_dim_obs_pdaf : Callable
+        Initialize dimension of full observation vector
+
+    py__obs_op_pdaf : Callable
+        Full observation operator
+
+    py__cvt_ens_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_ens_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__cvt_pdaf : Callable
+        Apply control vector transform matrix to control vector
+
+    py__cvt_adj_pdaf : Callable
+        Apply adjoint control vector transform matrix
+
+    py__obs_op_lin_pdaf : Callable
+        Linearized observation operator
+
+    py__obs_op_adj_pdaf : Callable
+        Adjoint observation operator
+
+    py__init_n_domains_p_pdaf : Callable
+        Provide number of local analysis domains
+
+    py__init_dim_l_pdaf : Callable
+        Init state dimension for local ana. domain
+
+    py__init_dim_obs_l_pdaf : Callable
+        Initialize local dimimension of obs. vector
+
+    py__prepoststep_pdaf : Callable
+        User supplied pre/poststep routine
+
+    Returns
+    -------
+    outflag : int
+        Status flag
     """

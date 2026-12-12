@@ -331,6 +331,13 @@ Diagnostics
    pyPDAF.PDAF3.assimilate_en3dvar_lestkf_nondiagr
    pyPDAF.PDAF3.assimilate_hyb3dvar_estkf_nondiagr
    pyPDAF.PDAF3.assimilate_hyb3dvar_lestkf_nondiagr
+   pyPDAF.PDAF3.assimilate_3dvar
+   pyPDAF.PDAF3.assimilate_en3dvar
+   pyPDAF.PDAF3.assimilate_en3dvar_estkf
+   pyPDAF.PDAF3.assimilate_en3dvar_lestkf
+   pyPDAF.PDAF3.assimilate_hyb3dvar
+   pyPDAF.PDAF3.assimilate_hyb3dvar_estkf
+   pyPDAF.PDAF3.assimilate_hyb3dvar_lestkf
    pyPDAF.PDAF3.assim_offline_local_nondiagr
    pyPDAF.PDAF3.assim_offline_global_nondiagr
    pyPDAF.PDAF3.assim_offline_lnetf_nondiagr
@@ -343,6 +350,13 @@ Diagnostics
    pyPDAF.PDAF3.assim_offline_en3dvar_lestkf_nondiagr
    pyPDAF.PDAF3.assim_offline_hyb3dvar_estkf_nondiagr
    pyPDAF.PDAF3.assim_offline_hyb3dvar_lestkf_nondiagr
+   pyPDAF.PDAF3.assim_offline_3dvar
+   pyPDAF.PDAF3.assim_offline_en3dvar
+   pyPDAF.PDAF3.assim_offline_en3dvar_estkf
+   pyPDAF.PDAF3.assim_offline_en3dvar_lestkf
+   pyPDAF.PDAF3.assim_offline_hyb3dvar
+   pyPDAF.PDAF3.assim_offline_hyb3dvar_estkf
+   pyPDAF.PDAF3.assim_offline_hyb3dvar_lestkf
    pyPDAF.PDAF3.generate_obs
    pyPDAF.PDAF3.generate_obs_offline
    pyPDAF.PDAF3.prepost

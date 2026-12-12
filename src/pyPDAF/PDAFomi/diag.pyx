@@ -1,6 +1,7 @@
 import numpy as np
 cimport numpy as cnp
 from pyPDAF cimport pdaf_c_cb_interface as pdaf_cb
+from pyPDAF.cfi_binding cimport CFI_attribute_pointer
 from pyPDAF.cfi_binding cimport CFI_cdesc_t, CFI_address, CFI_index_t, CFI_establish
 from pyPDAF.cfi_binding cimport CFI_attribute_other, CFI_type_double, CFI_type_int
 from pyPDAF.cfi_binding cimport CFI_cdesc_rank1, CFI_cdesc_rank2, CFI_cdesc_rank3
@@ -48,14 +49,14 @@ def diag_dimobs():
         Observation dimension for each observation type. shape: (n_obs,)
     """
     cdef CFI_cdesc_rank1 dim_obs_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &dim_obs_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_int, sizeof(int), 1, NULL)
     with nogil:
         c__pdafomi_diag_dimobs(<CFI_cdesc_t *> &dim_obs_ptr_cfi)
 
-    cdef CFI_index_t dim_obs_ptr_subscripts[1]
-    dim_obs_ptr_subscripts[0] = dim_obs_ptr_cfi.dim[0].lower_bound
-    cdef int * dim_obs_ptr_ptr_np
-    dim_obs_ptr_ptr_np = <int *>CFI_address(<CFI_cdesc_t *> &dim_obs_ptr_cfi, dim_obs_ptr_subscripts)
-    cdef cnp.ndarray[cnp.int32_t, ndim=1, mode="fortran", negative_indices=False, cast=False] dim_obs_ptr_np = np.asarray(<int [:dim_obs_ptr_cfi.dim[0].extent:1]> dim_obs_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.int32_t, ndim=1, mode="fortran", negative_indices=False, cast=False] dim_obs_ptr_np = pdaf_cb.cfi_pointer_to_array_int(
+        <CFI_cdesc_t *> &dim_obs_ptr_cfi, 1)
     return dim_obs_ptr_np
 
 
@@ -80,16 +81,15 @@ def diag_get_hx(int  id_obs):
         Array shape: (dim_obs_p_diag, dim_ens)
     """
     cdef CFI_cdesc_rank2 hx_p_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &hx_p_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 2, NULL)
     cdef int  dim_obs_diag
     with nogil:
         c__pdafomi_diag_get_hx(&id_obs, &dim_obs_diag, <CFI_cdesc_t *> &hx_p_ptr_cfi)
 
-    cdef CFI_index_t hx_p_ptr_subscripts[2]
-    hx_p_ptr_subscripts[0] = hx_p_ptr_cfi.dim[0].lower_bound
-    hx_p_ptr_subscripts[1] = hx_p_ptr_cfi.dim[1].lower_bound
-    cdef double * hx_p_ptr_ptr_np
-    hx_p_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &hx_p_ptr_cfi, hx_p_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] hx_p_ptr_np = np.asarray(<double [:hx_p_ptr_cfi.dim[0].extent:1,:hx_p_ptr_cfi.dim[1].extent]> hx_p_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] hx_p_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &hx_p_ptr_cfi, 2)
     return dim_obs_diag, hx_p_ptr_np
 
 
@@ -114,15 +114,15 @@ def diag_get_hxmean(int  id_obs):
         Array shape: (:)
     """
     cdef CFI_cdesc_rank1 hxmean_p_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &hxmean_p_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 1, NULL)
     cdef int  dim_obs_diag
     with nogil:
         c__pdafomi_diag_get_hxmean(&id_obs, &dim_obs_diag, <CFI_cdesc_t *> &hxmean_p_ptr_cfi)
 
-    cdef CFI_index_t hxmean_p_ptr_subscripts[1]
-    hxmean_p_ptr_subscripts[0] = hxmean_p_ptr_cfi.dim[0].lower_bound
-    cdef double * hxmean_p_ptr_ptr_np
-    hxmean_p_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &hxmean_p_ptr_cfi, hxmean_p_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] hxmean_p_ptr_np = np.asarray(<double [:hxmean_p_ptr_cfi.dim[0].extent:1]> hxmean_p_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] hxmean_p_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &hxmean_p_ptr_cfi, 1)
     return dim_obs_diag, hxmean_p_ptr_np
 
 
@@ -147,15 +147,15 @@ def diag_get_ivar(int  id_obs):
         Array shape: (:)
     """
     cdef CFI_cdesc_rank1 ivar_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &ivar_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 1, NULL)
     cdef int  dim_obs_diag
     with nogil:
         c__pdafomi_diag_get_ivar(&id_obs, &dim_obs_diag, <CFI_cdesc_t *> &ivar_ptr_cfi)
 
-    cdef CFI_index_t ivar_ptr_subscripts[1]
-    ivar_ptr_subscripts[0] = ivar_ptr_cfi.dim[0].lower_bound
-    cdef double * ivar_ptr_ptr_np
-    ivar_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &ivar_ptr_cfi, ivar_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] ivar_ptr_np = np.asarray(<double [:ivar_ptr_cfi.dim[0].extent:1]> ivar_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] ivar_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &ivar_ptr_cfi, 1)
     return dim_obs_diag, ivar_ptr_np
 
 
@@ -185,24 +185,23 @@ def diag_get_obs(int  id_obs):
         Array shape: (:,:)
     """
     cdef CFI_cdesc_rank1 obs_p_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &obs_p_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 1, NULL)
     cdef CFI_cdesc_rank2 ocoord_p_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &ocoord_p_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 2, NULL)
     cdef int  dim_obs_diag
     cdef int  ncoord
     with nogil:
         c__pdafomi_diag_get_obs(&id_obs, &dim_obs_diag, &ncoord,
                                 <CFI_cdesc_t *> &obs_p_ptr_cfi, <CFI_cdesc_t *> &ocoord_p_ptr_cfi)
 
-    cdef CFI_index_t obs_p_ptr_subscripts[1]
-    obs_p_ptr_subscripts[0] = obs_p_ptr_cfi.dim[0].lower_bound
-    cdef double * obs_p_ptr_ptr_np
-    obs_p_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &obs_p_ptr_cfi, obs_p_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] obs_p_ptr_np = np.asarray(<double [:obs_p_ptr_cfi.dim[0].extent:1]> obs_p_ptr_ptr_np, order="F")
-    cdef CFI_index_t ocoord_p_ptr_subscripts[2]
-    ocoord_p_ptr_subscripts[0] = ocoord_p_ptr_cfi.dim[0].lower_bound
-    ocoord_p_ptr_subscripts[1] = ocoord_p_ptr_cfi.dim[1].lower_bound
-    cdef double * ocoord_p_ptr_ptr_np
-    ocoord_p_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &ocoord_p_ptr_cfi, ocoord_p_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] ocoord_p_ptr_np = np.asarray(<double [:ocoord_p_ptr_cfi.dim[0].extent:1,:ocoord_p_ptr_cfi.dim[1].extent]> ocoord_p_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] obs_p_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &obs_p_ptr_cfi, 1)
+    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] ocoord_p_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &ocoord_p_ptr_cfi, 2)
     return dim_obs_diag, ncoord, obs_p_ptr_np, ocoord_p_ptr_np
 
 
@@ -253,14 +252,14 @@ def diag_obs_rmsd(int  nobs, int  verbose):
         Array shape: (:)
     """
     cdef CFI_cdesc_rank1 rmsd_pointer_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &rmsd_pointer_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 1, NULL)
     with nogil:
         c__pdafomi_diag_obs_rmsd(&nobs, <CFI_cdesc_t *> &rmsd_pointer_cfi, &verbose)
 
-    cdef CFI_index_t rmsd_pointer_subscripts[1]
-    rmsd_pointer_subscripts[0] = rmsd_pointer_cfi.dim[0].lower_bound
-    cdef double * rmsd_pointer_ptr_np
-    rmsd_pointer_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &rmsd_pointer_cfi, rmsd_pointer_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] rmsd_pointer_np = np.asarray(<double [:rmsd_pointer_cfi.dim[0].extent:1]> rmsd_pointer_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] rmsd_pointer_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &rmsd_pointer_cfi, 1)
     return nobs, rmsd_pointer_np
 
 
@@ -295,15 +294,14 @@ def diag_stats(int  nobs, int  verbose):
         Array shape: (:,:)
     """
     cdef CFI_cdesc_rank2 obsstats_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &obsstats_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 2, NULL)
     with nogil:
         c__pdafomi_diag_stats(&nobs, <CFI_cdesc_t *> &obsstats_ptr_cfi, &verbose)
 
-    cdef CFI_index_t obsstats_ptr_subscripts[2]
-    obsstats_ptr_subscripts[0] = obsstats_ptr_cfi.dim[0].lower_bound
-    obsstats_ptr_subscripts[1] = obsstats_ptr_cfi.dim[1].lower_bound
-    cdef double * obsstats_ptr_ptr_np
-    obsstats_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &obsstats_ptr_cfi, obsstats_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] obsstats_ptr_np = np.asarray(<double [:obsstats_ptr_cfi.dim[0].extent:1,:obsstats_ptr_cfi.dim[1].extent]> obsstats_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] obsstats_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &obsstats_ptr_cfi, 2)
     return nobs, obsstats_ptr_np
 
 def diag_rmsd(int nobs, int verbose):
@@ -338,13 +336,13 @@ def diag_rmsd(int nobs, int verbose):
         ``i + 1``.
     """
     cdef CFI_cdesc_rank1 rmsd_pointer_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &rmsd_pointer_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 1, NULL)
     with nogil:
         c__pdafomi_diag_rmsd(&nobs, <CFI_cdesc_t *> &rmsd_pointer_cfi, &verbose)
-    cdef CFI_index_t rmsd_pointer_subscripts[1]
-    rmsd_pointer_subscripts[0] = rmsd_pointer_cfi.dim[0].lower_bound
-    cdef double * rmsd_pointer_ptr_np
-    rmsd_pointer_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &rmsd_pointer_cfi, rmsd_pointer_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] rmsd_pointer_np = np.asarray(<double [:rmsd_pointer_cfi.dim[0].extent:1]> rmsd_pointer_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=1, mode="fortran", negative_indices=False, cast=False] rmsd_pointer_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &rmsd_pointer_cfi, 1)
     return nobs, rmsd_pointer_np
 
 def diag_diffstats(int nobs, int verbose):
@@ -388,14 +386,13 @@ def diag_diffstats(int nobs, int verbose):
             Standard deviation of the observed ensemble mean ``Hx``.
     """
     cdef CFI_cdesc_rank2 obsstats_ptr_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &obsstats_ptr_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 2, NULL)
     with nogil:
         c__pdafomi_diag_diffstats(&nobs, <CFI_cdesc_t *> &obsstats_ptr_cfi, &verbose)
-    cdef CFI_index_t obsstats_ptr_subscripts[2]
-    obsstats_ptr_subscripts[0] = obsstats_ptr_cfi.dim[0].lower_bound
-    obsstats_ptr_subscripts[1] = obsstats_ptr_cfi.dim[1].lower_bound
-    cdef double * obsstats_ptr_ptr_np
-    obsstats_ptr_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &obsstats_ptr_cfi, obsstats_ptr_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] obsstats_ptr_np = np.asarray(<double [:obsstats_ptr_cfi.dim[0].extent:1,:obsstats_ptr_cfi.dim[1].extent]> obsstats_ptr_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] obsstats_ptr_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &obsstats_ptr_cfi, 2)
     return nobs, obsstats_ptr_np
 
 def diag_crps(int nobs, int perturb, int verbose):
@@ -445,14 +442,13 @@ def diag_crps(int nobs, int perturb, int verbose):
     559-570.
     """
     cdef CFI_cdesc_rank2 crps_pointer_cfi
+    # Initialise descriptor as not associated pointer (PDAF may not associate it)
+    CFI_establish(<CFI_cdesc_t *> &crps_pointer_cfi, NULL, CFI_attribute_pointer,
+                  CFI_type_double, sizeof(double), 2, NULL)
     with nogil:
         c__pdafomi_diag_crps(&nobs, <CFI_cdesc_t *> &crps_pointer_cfi, &perturb, &verbose)
-    cdef CFI_index_t crps_pointer_subscripts[2]
-    crps_pointer_subscripts[0] = crps_pointer_cfi.dim[0].lower_bound
-    crps_pointer_subscripts[1] = crps_pointer_cfi.dim[1].lower_bound
-    cdef double * crps_pointer_ptr_np
-    crps_pointer_ptr_np = <double *>CFI_address(<CFI_cdesc_t *> &crps_pointer_cfi, crps_pointer_subscripts)
-    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] crps_pointer_np = np.asarray(<double [:crps_pointer_cfi.dim[0].extent:1,:crps_pointer_cfi.dim[1].extent]> crps_pointer_ptr_np, order="F")
+    cdef cnp.ndarray[cnp.float64_t, ndim=2, mode="fortran", negative_indices=False, cast=False] crps_pointer_np = pdaf_cb.cfi_pointer_to_array_double(
+        <CFI_cdesc_t *> &crps_pointer_cfi, 2)
     return nobs, crps_pointer_np
 
 

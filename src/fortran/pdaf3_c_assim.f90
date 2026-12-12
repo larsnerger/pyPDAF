@@ -112,7 +112,7 @@ contains
       init_dim_obs_l_pdaf, prepoststep_pdaf, next_observation_pdaf,  &
       outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -232,7 +232,7 @@ contains
       init_dim_obs_l_pdaf, prepoststep_pdaf, next_observation_pdaf,  &
       outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -893,7 +893,7 @@ contains
       init_dim_obs_l_pdaf, prepoststep_pdaf, next_observation_pdaf,  &
       outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -936,7 +936,7 @@ contains
       g2l_state_pdaf, l2g_state_pdaf, prepoststep_pdaf, next_observation_pdaf,  &
       outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -1087,7 +1087,7 @@ contains
       init_n_domains_pdaf, init_dim_l_pdaf, init_dim_obs_l_pdaf,  &
       prepoststep_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Initialize dimension of full observation vector
       procedure(c__init_dim_obs_pdaf) :: init_dim_obs_pdaf
@@ -1119,7 +1119,7 @@ contains
       init_n_domains_pdaf, init_dim_l_pdaf, init_dim_obs_l_pdaf,  &
       g2l_state_pdaf, l2g_state_pdaf, prepoststep_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Initialize dimension of full observation vector
       procedure(c__init_dim_obs_pdaf) :: init_dim_obs_pdaf
@@ -1156,7 +1156,7 @@ contains
    SUBROUTINE c__PDAF3_assim_offline_global(init_dim_obs_pdaf, obs_op_pdaf,  &
       prepoststep_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Initialize dimension of full observation vector
       procedure(c__init_dim_obs_pdaf) :: init_dim_obs_pdaf
@@ -1177,7 +1177,7 @@ contains
    SUBROUTINE c__PDAF3_assim_offline_lenkf(init_dim_obs_pdaf, obs_op_pdaf,  &
       localize_pdaf, prepoststep_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Initialize dimension of full observation vector
       procedure(c__init_dim_obs_pdaf) :: init_dim_obs_pdaf
@@ -1201,7 +1201,7 @@ contains
    SUBROUTINE c__PDAF3_assim_offline_ensrf(init_dim_obs_pdaf, obs_op_pdaf,  &
       localize_serial_pdaf, prepoststep_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Initialize dimension of full observation vector
       procedure(c__init_dim_obs_pdaf) :: init_dim_obs_pdaf
@@ -1451,7 +1451,7 @@ contains
       init_dim_obs_l_pdaf, prepoststep_pdaf, next_observation_pdaf,  &
       outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -1560,7 +1560,7 @@ contains
       init_dim_l_pdaf, init_dim_obs_l_pdaf, prepoststep_pdaf,  &
       next_observation_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -1663,7 +1663,7 @@ contains
       init_dim_l_pdaf, init_dim_obs_l_pdaf, prepoststep_pdaf,  &
       next_observation_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -1721,7 +1721,7 @@ contains
       init_dim_obs_l_pdaf, prepoststep_pdaf, next_observation_pdaf,  &
       outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -1837,7 +1837,7 @@ contains
       init_dim_obs_l_pdaf, prepoststep_pdaf, next_observation_pdaf,  &
       outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -1899,7 +1899,7 @@ contains
       init_n_domains_pdaf, init_dim_l_pdaf, init_dim_obs_l_pdaf,  &
       prodrinva_l_pdaf, prepoststep_pdaf, next_observation_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -1980,7 +1980,7 @@ contains
       init_n_domains_pdaf, init_dim_l_pdaf, init_dim_obs_l_pdaf,  &
       likelihood_l_pdaf, prepoststep_pdaf, next_observation_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -2028,7 +2028,7 @@ contains
       likelihood_hyb_l_pdaf, prepoststep_pdaf, next_observation_pdaf,  &
       outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -2197,7 +2197,7 @@ contains
       init_dim_obs_pdaf, obs_op_pdaf, get_obs_pdaf, prepoststep_pdaf,  &
       next_observation_pdaf, outflag) bind(c)
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       ! Routine to collect a state vector
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
@@ -2268,7 +2268,7 @@ contains
                                      c__next_observation_pdaf
       implicit none
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       procedure(c__collect_state_pdaf) :: collect_state_pdaf
       procedure(c__distribute_state_pdaf) :: distribute_state_pdaf
@@ -2290,7 +2290,7 @@ contains
       use pdaf_c_cb_interface, only: c__prepoststep_pdaf
       implicit none
       ! Status flag
-      INTEGER(c_int), INTENT(inout) :: outflag
+      INTEGER(c_int), INTENT(out) :: outflag
 
       procedure(c__prepoststep_pdaf) :: prepoststep_pdaf
 

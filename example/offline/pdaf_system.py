@@ -113,7 +113,7 @@ class PDAFsystem:
                              self.local.init_n_domains_pdaf,
                              self.local.init_dim_l_pdaf,
                              self.obs.init_dim_obs_l_pdafomi,
-                             prepost.prepostprocess, status)
+                             prepost.prepostprocess)
 
 
         assert status == 0, f'ERROR {status} in PDAF_put_state' \

@@ -5,8 +5,8 @@ from pyPDAF cimport pdaf_c_cb_interface as pdaf_cb
 def assimilate(py__collect_state_pdaf, py__distribute_state_pdaf,
     py__init_dim_obs_pdaf, py__obs_op_pdaf, py__init_n_domains_p_pdaf,
     py__init_dim_l_pdaf, py__init_dim_obs_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
-    r"""assimilate(py__collect_state_pdaf:Callable, py__distribute_state_pdaf:Callable, py__init_dim_obs_pdaf:Callable, py__obs_op_pdaf:Callable, py__init_n_domains_p_pdaf:Callable, py__init_dim_l_pdaf:Callable, py__init_dim_obs_l_pdaf:Callable, py__prepoststep_pdaf:Callable, py__next_observation_pdaf:Callable, outflag:int) -> int
+    py__next_observation_pdaf):
+    r"""assimilate(py__collect_state_pdaf:Callable, py__distribute_state_pdaf:Callable, py__init_dim_obs_pdaf:Callable, py__obs_op_pdaf:Callable, py__init_n_domains_p_pdaf:Callable, py__init_dim_l_pdaf:Callable, py__init_dim_obs_l_pdaf:Callable, py__prepoststep_pdaf:Callable, py__next_observation_pdaf:Callable) -> int
 
     Online ensemble filters and smoothers except for 3DVars for a single DA step
     using diagnoal observation error covariance matrix.
@@ -72,8 +72,6 @@ def assimilate(py__collect_state_pdaf, py__distribute_state_pdaf,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -89,6 +87,7 @@ def assimilate(py__collect_state_pdaf, py__distribute_state_pdaf,
     pdaf_cb.init_dim_obs_l_pdaf = py__init_dim_obs_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate(pdaf_cb.c__collect_state_pdaf,
                                 pdaf_cb.c__distribute_state_pdaf,
@@ -105,8 +104,8 @@ def assimilate(py__collect_state_pdaf, py__distribute_state_pdaf,
 
 def assim_offline(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     py__init_n_domains_p_pdaf, py__init_dim_l_pdaf,
-    py__init_dim_obs_l_pdaf, py__prepoststep_pdaf, int  outflag):
-    r"""assim_offline(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable, outflag:int) -> int
+    py__init_dim_obs_l_pdaf, py__prepoststep_pdaf):
+    r"""assim_offline(py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable) -> int
 
     Offline ensemble filters and smoothers except for 3DVars for a single DA step
     using diagnoal observation error covariance matrix.
@@ -170,8 +169,6 @@ def assim_offline(py__init_dim_obs_pdaf, py__obs_op_pdaf,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -184,6 +181,7 @@ def assim_offline(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     pdaf_cb.init_dim_l_pdaf = py__init_dim_l_pdaf
     pdaf_cb.init_dim_obs_l_pdaf = py__init_dim_obs_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assim_offline(pdaf_cb.c__init_dim_obs_pdaf,
                                    pdaf_cb.c__obs_op_pdaf,
@@ -200,8 +198,8 @@ def assimilate_3dvar_all(py__collect_state_pdaf, py__distribute_state_pdaf,
     py__cvt_adj_ens_pdaf, py__cvt_pdaf, py__cvt_adj_pdaf,
     py__obs_op_lin_pdaf, py__obs_op_adj_pdaf, py__init_n_domains_p_pdaf,
     py__init_dim_l_pdaf, py__init_dim_obs_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
-    r"""assimilate_3dvar_all(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable, outflag:int) -> int
+    py__next_observation_pdaf):
+    r"""assimilate_3dvar_all(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable) -> int
 
     Online assimilation for all types of 3DVar DA for a single DA step
     using diagonal observation error covariance matrix.
@@ -322,8 +320,6 @@ def assimilate_3dvar_all(py__collect_state_pdaf, py__distribute_state_pdaf,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -345,6 +341,7 @@ def assimilate_3dvar_all(py__collect_state_pdaf, py__distribute_state_pdaf,
     pdaf_cb.init_dim_obs_l_pdaf = py__init_dim_obs_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_3dvar_all(pdaf_cb.c__collect_state_pdaf,
                                         pdaf_cb.c__distribute_state_pdaf,
@@ -514,8 +511,8 @@ def assimilate_local_nondiagr(py__collect_state_pdaf,
     py__distribute_state_pdaf, py__init_dim_obs_pdaf, py__obs_op_pdaf,
     py__init_n_domains_p_pdaf, py__init_dim_l_pdaf,
     py__init_dim_obs_l_pdaf, py__prodrinva_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
-    r"""assimilate_local_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prodrinva_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable, outflag: int) -> int
+    py__next_observation_pdaf):
+    r"""assimilate_local_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prodrinva_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable) -> int
 
     Online assimilation of domain local filters for a single DA step
     using non-diagnoal observation error covariance matrix.
@@ -569,8 +566,6 @@ def assimilate_local_nondiagr(py__collect_state_pdaf,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -587,6 +582,7 @@ def assimilate_local_nondiagr(py__collect_state_pdaf,
     pdaf_cb.prodrinva_l_pdaf = py__prodrinva_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_local_nondiagr(pdaf_cb.c__collect_state_pdaf,
                                             pdaf_cb.c__distribute_state_pdaf,
@@ -686,8 +682,8 @@ def assimilate_lnetf_nondiagr(py__collect_state_pdaf,
     py__distribute_state_pdaf, py__init_dim_obs_pdaf, py__obs_op_pdaf,
     py__init_n_domains_p_pdaf, py__init_dim_l_pdaf,
     py__init_dim_obs_l_pdaf, py__likelihood_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
-    r"""assimilate_lnetf_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__likelihood_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable, outflag:int) -> int
+    py__next_observation_pdaf):
+    r"""assimilate_lnetf_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__likelihood_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable) -> int
 
     Online assimilation of LNETF for a single DA step using
     non-diagnoal observation error covariance matrix.
@@ -742,8 +738,6 @@ def assimilate_lnetf_nondiagr(py__collect_state_pdaf,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -760,6 +754,7 @@ def assimilate_lnetf_nondiagr(py__collect_state_pdaf,
     pdaf_cb.likelihood_l_pdaf = py__likelihood_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_lnetf_nondiagr(pdaf_cb.c__collect_state_pdaf,
                                             pdaf_cb.c__distribute_state_pdaf,
@@ -782,8 +777,8 @@ def assimilate_lknetf_nondiagr(py__collect_state_pdaf,
     py__init_dim_obs_l_pdaf, py__prodrinva_l_pdaf,
     py__prodrinva_hyb_l_pdaf, py__likelihood_l_pdaf,
     py__likelihood_hyb_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
-    r"""assimilate_lknetf_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prodrinva_l_pdaf: Callable, py__prodrinva_hyb_l_pdaf: Callable, py__likelihood_l_pdaf: Callable, py__likelihood_hyb_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable, outflag: int) -> int
+    py__next_observation_pdaf):
+    r"""assimilate_lknetf_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prodrinva_l_pdaf: Callable, py__prodrinva_hyb_l_pdaf: Callable, py__likelihood_l_pdaf: Callable, py__likelihood_hyb_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable) -> int
 
     Online assimilation of LKNETF for a single DA step using
     non-diagonal observation error covariance matrix.
@@ -855,8 +850,6 @@ def assimilate_lknetf_nondiagr(py__collect_state_pdaf,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -876,6 +869,7 @@ def assimilate_lknetf_nondiagr(py__collect_state_pdaf,
     pdaf_cb.likelihood_hyb_l_pdaf = py__likelihood_hyb_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_lknetf_nondiagr(pdaf_cb.c__collect_state_pdaf,
                                                 pdaf_cb.c__distribute_state_pdaf,
@@ -1363,8 +1357,8 @@ def assimilate_en3dvar_lestkf_nondiagr(py__collect_state_pdaf,
     py__obs_op_lin_pdaf, py__obs_op_adj_pdaf, py__prodrinva_l_pdaf,
     py__init_n_domains_p_pdaf, py__init_dim_l_pdaf,
     py__init_dim_obs_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
-    r"""assimilate_en3dvar_lestkf_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__prodrinva_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable, py__prodrinva_l_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf:Callable, outflag:int) -> int
+    py__next_observation_pdaf):
+    r"""assimilate_en3dvar_lestkf_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__prodrinva_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable, py__prodrinva_l_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf:Callable) -> int
 
     3DEnVar for a single DA step where the ensemble anomaly
     is generated by LESTKF using non-diagonal observation
@@ -1441,8 +1435,6 @@ def assimilate_en3dvar_lestkf_nondiagr(py__collect_state_pdaf,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -1464,6 +1456,7 @@ def assimilate_en3dvar_lestkf_nondiagr(py__collect_state_pdaf,
     pdaf_cb.init_dim_obs_l_pdaf = py__init_dim_obs_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_en3dvar_lestkf_nondiagr(
                                                     pdaf_cb.c__collect_state_pdaf,
@@ -1610,8 +1603,8 @@ def assimilate_hyb3dvar_lestkf_nondiagr(py__collect_state_pdaf,
     py__cvt_pdaf, py__cvt_adj_pdaf, py__obs_op_lin_pdaf,
     py__obs_op_adj_pdaf, py__prodrinva_l_pdaf, py__init_n_domains_p_pdaf,
     py__init_dim_l_pdaf, py__init_dim_obs_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
-    r"""assimilate_hyb3dvar_lestkf_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__prodrinva_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable, py__prodrinva_l_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable, outflag:int) -> int
+    py__next_observation_pdaf):
+    r"""assimilate_hyb3dvar_lestkf_nondiagr(py__collect_state_pdaf: Callable, py__distribute_state_pdaf: Callable, py__init_dim_obs_pdaf: Callable, py__obs_op_pdaf: Callable, py__prodrinva_pdaf: Callable, py__cvt_ens_pdaf: Callable, py__cvt_adj_ens_pdaf: Callable, py__cvt_pdaf: Callable, py__cvt_adj_pdaf: Callable, py__obs_op_lin_pdaf: Callable, py__obs_op_adj_pdaf: Callable, py__prodrinva_l_pdaf: Callable, py__init_n_domains_p_pdaf: Callable, py__init_dim_l_pdaf: Callable, py__init_dim_obs_l_pdaf: Callable, py__prepoststep_pdaf: Callable, py__next_observation_pdaf: Callable) -> int
 
     Hybrid 3DEnVar for a single DA step
     using non-diagonal observation error covariance matrix.
@@ -1708,8 +1701,6 @@ def assimilate_hyb3dvar_lestkf_nondiagr(py__collect_state_pdaf,
     py__next_observation_pdaf : Callable
         Provide information on next forecast
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -1733,6 +1724,7 @@ def assimilate_hyb3dvar_lestkf_nondiagr(py__collect_state_pdaf,
     pdaf_cb.init_dim_obs_l_pdaf = py__init_dim_obs_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_hyb3dvar_lestkf_nondiagr(
                                                      pdaf_cb.c__collect_state_pdaf,
@@ -2442,7 +2434,7 @@ def assimilate_en3dvar(py__collect_state_pdaf, py__distribute_state_pdaf,
     py__cvt_adj_ens_pdaf, py__obs_op_lin_pdaf, py__obs_op_adj_pdaf,
     py__init_n_domains_p_pdaf, py__init_dim_l_pdaf,
     py__init_dim_obs_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
+    py__next_observation_pdaf):
     """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
 
     Parameters
@@ -2486,8 +2478,6 @@ def assimilate_en3dvar(py__collect_state_pdaf, py__distribute_state_pdaf,
     py__next_observation_pdaf : Callable
         Provide information on next forecast
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -2507,6 +2497,7 @@ def assimilate_en3dvar(py__collect_state_pdaf, py__distribute_state_pdaf,
     pdaf_cb.init_dim_obs_l_pdaf = py__init_dim_obs_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_en3dvar(pdaf_cb.c__collect_state_pdaf,
                                     pdaf_cb.c__distribute_state_pdaf,
@@ -2649,7 +2640,7 @@ def assimilate_en3dvar_lestkf(py__collect_state_pdaf,
     py__cvt_ens_pdaf, py__cvt_adj_ens_pdaf, py__obs_op_lin_pdaf,
     py__obs_op_adj_pdaf, py__init_n_domains_p_pdaf, py__init_dim_l_pdaf,
     py__init_dim_obs_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
+    py__next_observation_pdaf):
     """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
 
     PDAF-OMI modules require fewer user-supplied functions
@@ -2760,8 +2751,6 @@ def assimilate_en3dvar_lestkf(py__collect_state_pdaf,
     py__next_observation_pdaf : Callable
         Provide information on next forecast
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -2781,6 +2770,7 @@ def assimilate_en3dvar_lestkf(py__collect_state_pdaf,
     pdaf_cb.init_dim_obs_l_pdaf = py__init_dim_obs_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_en3dvar_lestkf(pdaf_cb.c__collect_state_pdaf,
                                            pdaf_cb.c__distribute_state_pdaf,
@@ -2805,7 +2795,7 @@ def assimilate_hyb3dvar(py__collect_state_pdaf, py__distribute_state_pdaf,
     py__cvt_adj_ens_pdaf, py__cvt_pdaf, py__cvt_adj_pdaf,
     py__obs_op_lin_pdaf, py__obs_op_adj_pdaf, py__init_n_domains_p_pdaf,
     py__init_dim_l_pdaf, py__init_dim_obs_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
+    py__next_observation_pdaf):
     """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
 
     Parameters
@@ -2855,8 +2845,6 @@ def assimilate_hyb3dvar(py__collect_state_pdaf, py__distribute_state_pdaf,
     py__next_observation_pdaf : Callable
         Provide information on next forecast
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -2878,6 +2866,7 @@ def assimilate_hyb3dvar(py__collect_state_pdaf, py__distribute_state_pdaf,
     pdaf_cb.init_dim_obs_l_pdaf = py__init_dim_obs_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_hyb3dvar(pdaf_cb.c__collect_state_pdaf,
                                      pdaf_cb.c__distribute_state_pdaf,
@@ -3040,7 +3029,7 @@ def assimilate_hyb3dvar_lestkf(py__collect_state_pdaf,
     py__cvt_ens_pdaf, py__cvt_adj_ens_pdaf, py__cvt_pdaf, py__cvt_adj_pdaf,
     py__obs_op_lin_pdaf, py__obs_op_adj_pdaf, py__init_n_domains_p_pdaf,
     py__init_dim_l_pdaf, py__init_dim_obs_l_pdaf, py__prepoststep_pdaf,
-    py__next_observation_pdaf, int  outflag):
+    py__next_observation_pdaf):
     """It is recommended to use :func:`pyPDAF.PDAF3.assimilate_3dvar_all`
 
     PDAF-OMI modules require fewer user-supplied functions
@@ -3161,8 +3150,6 @@ def assimilate_hyb3dvar_lestkf(py__collect_state_pdaf,
     py__next_observation_pdaf : Callable
         Provide information on next forecast
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -3184,6 +3171,7 @@ def assimilate_hyb3dvar_lestkf(py__collect_state_pdaf,
     pdaf_cb.init_dim_obs_l_pdaf = py__init_dim_obs_l_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_hyb3dvar_lestkf(pdaf_cb.c__collect_state_pdaf,
                                             pdaf_cb.c__distribute_state_pdaf,
@@ -3207,8 +3195,8 @@ def assimilate_hyb3dvar_lestkf(py__collect_state_pdaf,
 
 def generate_obs(py__collect_state_pdaf, py__distribute_state_pdaf,
     py__init_dim_obs_pdaf, py__obs_op_pdaf, py__get_obs_f_pdaf,
-    py__prepoststep_pdaf, py__next_observation_pdaf, int  outflag):
-    """generate_obs(py__collect_state_pdaf:Callable, py__distribute_state_pdaf:Callable, py__init_dim_obs_pdaf:Callable, py__obs_op_pdaf:Callable, py__get_obs_f_pdaf:Callable, py__prepoststep_pdaf:Callable, py__next_observation_pdaf:Callable, outflag:int) -> int
+    py__prepoststep_pdaf, py__next_observation_pdaf):
+    """generate_obs(py__collect_state_pdaf:Callable, py__distribute_state_pdaf:Callable, py__init_dim_obs_pdaf:Callable, py__obs_op_pdaf:Callable, py__get_obs_f_pdaf:Callable, py__prepoststep_pdaf:Callable, py__next_observation_pdaf:Callable) -> int
 
     Generation of synthetic observations based on
     given error statistics and observation operator.
@@ -3249,8 +3237,6 @@ def generate_obs(py__collect_state_pdaf, py__distribute_state_pdaf,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -3264,6 +3250,7 @@ def generate_obs(py__collect_state_pdaf, py__distribute_state_pdaf,
     pdaf_cb.get_obs_f_pdaf = py__get_obs_f_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_generate_obs(pdaf_cb.c__collect_state_pdaf,
                               pdaf_cb.c__distribute_state_pdaf,
@@ -4059,8 +4046,6 @@ def assim_offline_en3dvar_lestkf_nondiagr(py__init_dim_obs_pdaf,
         User supplied pre/poststep routine
     py__next_observation_pdaf : Callable
         Provide information on next forecast
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -4307,8 +4292,6 @@ def assim_offline_hyb3dvar_lestkf_nondiagr(py__init_dim_obs_pdaf,
     py__next_observation_pdaf : Callable
         Provide information on next forecast
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -4353,8 +4336,7 @@ def assim_offline_hyb3dvar_lestkf_nondiagr(py__init_dim_obs_pdaf,
 def assimilate_local(py__collect_state_pdaf, py__distribute_state_pdaf,
     py__init_dim_obs_pdaf, py__obs_op_pdaf, py__init_n_domains_p_pdaf,
     py__init_dim_l_pdaf, py__init_dim_obs_l_pdaf, py__g2l_state_pdaf,
-    py__l2g_state_pdaf, py__prepoststep_pdaf, py__next_observation_pdaf,
-    int  outflag):
+    py__l2g_state_pdaf, py__prepoststep_pdaf, py__next_observation_pdaf):
     """Checking the corresponding PDAF documentation in https://pdaf.awi.de
     For internal subroutines checking corresponding PDAF comments.
 
@@ -4393,8 +4375,6 @@ def assimilate_local(py__collect_state_pdaf, py__distribute_state_pdaf,
     py__next_observation_pdaf : Callable
         Provide information on next forecast
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -4412,6 +4392,7 @@ def assimilate_local(py__collect_state_pdaf, py__distribute_state_pdaf,
     pdaf_cb.l2g_state_pdaf = py__l2g_state_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assimilate_local(pdaf_cb.c__collect_state_pdaf,
                                   pdaf_cb.c__distribute_state_pdaf,
@@ -4635,7 +4616,7 @@ def assimilate_ensrf(py__collect_state_pdaf, py__distribute_state_pdaf,
 def assim_offline_local(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     py__init_n_domains_p_pdaf, py__init_dim_l_pdaf,
     py__init_dim_obs_l_pdaf, py__g2l_state_pdaf, py__l2g_state_pdaf,
-    py__prepoststep_pdaf, int  outflag):
+    py__prepoststep_pdaf):
     """Checking the corresponding PDAF documentation in https://pdaf.awi.de
     For internal subroutines checking corresponding PDAF comments.
 
@@ -4665,8 +4646,6 @@ def assim_offline_local(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     py__prepoststep_pdaf : Callable
         User supplied pre/poststep routine
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -4681,6 +4660,7 @@ def assim_offline_local(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     pdaf_cb.g2l_state_pdaf = py__g2l_state_pdaf
     pdaf_cb.l2g_state_pdaf = py__l2g_state_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assim_offline_local(pdaf_cb.c__init_dim_obs_pdaf,
                                      pdaf_cb.c__obs_op_pdaf,
@@ -4695,7 +4675,7 @@ def assim_offline_local(py__init_dim_obs_pdaf, py__obs_op_pdaf,
 
 
 def assim_offline_global(py__init_dim_obs_pdaf, py__obs_op_pdaf,
-    py__prepoststep_pdaf, int  outflag):
+    py__prepoststep_pdaf):
     """Checking the corresponding PDAF documentation in https://pdaf.awi.de
     For internal subroutines checking corresponding PDAF comments.
 
@@ -4710,8 +4690,6 @@ def assim_offline_global(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     py__prepoststep_pdaf : Callable
         User supplied pre/poststep routine
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -4721,6 +4699,7 @@ def assim_offline_global(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     pdaf_cb.init_dim_obs_pdaf = py__init_dim_obs_pdaf
     pdaf_cb.obs_op_pdaf = py__obs_op_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assim_offline_global(pdaf_cb.c__init_dim_obs_pdaf,
                                       pdaf_cb.c__obs_op_pdaf,
@@ -4730,7 +4709,7 @@ def assim_offline_global(py__init_dim_obs_pdaf, py__obs_op_pdaf,
 
 
 def assim_offline_lenkf(py__init_dim_obs_pdaf, py__obs_op_pdaf,
-    py__localize_covar_pdaf, py__prepoststep_pdaf, int  outflag):
+    py__localize_covar_pdaf, py__prepoststep_pdaf):
     """Checking the corresponding PDAF documentation in https://pdaf.awi.de
     For internal subroutines checking corresponding PDAF comments.
 
@@ -4748,8 +4727,6 @@ def assim_offline_lenkf(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     py__prepoststep_pdaf : Callable
         User supplied pre/poststep routine
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -4760,6 +4737,7 @@ def assim_offline_lenkf(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     pdaf_cb.obs_op_pdaf = py__obs_op_pdaf
     pdaf_cb.localize_covar_pdaf = py__localize_covar_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assim_offline_lenkf(pdaf_cb.c__init_dim_obs_pdaf,
                                      pdaf_cb.c__obs_op_pdaf,
@@ -4770,7 +4748,7 @@ def assim_offline_lenkf(py__init_dim_obs_pdaf, py__obs_op_pdaf,
 
 
 def assim_offline_ensrf(py__init_dim_obs_pdaf, py__obs_op_pdaf,
-    py__localize_covar_serial_pdaf, py__prepoststep_pdaf, int  outflag):
+    py__localize_covar_serial_pdaf, py__prepoststep_pdaf):
     """Checking the corresponding PDAF documentation in https://pdaf.awi.de
     For internal subroutines checking corresponding PDAF comments.
 
@@ -4788,8 +4766,6 @@ def assim_offline_ensrf(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     py__prepoststep_pdaf : Callable
         User supplied pre/poststep routine
 
-    outflag : int
-        Status flag
 
     Returns
     -------
@@ -4800,6 +4776,7 @@ def assim_offline_ensrf(py__init_dim_obs_pdaf, py__obs_op_pdaf,
     pdaf_cb.obs_op_pdaf = py__obs_op_pdaf
     pdaf_cb.localize_covar_serial_pdaf = py__localize_covar_serial_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_assim_offline_ensrf(pdaf_cb.c__init_dim_obs_pdaf,
                                      pdaf_cb.c__obs_op_pdaf,
@@ -4810,7 +4787,7 @@ def assim_offline_ensrf(py__init_dim_obs_pdaf, py__obs_op_pdaf,
 
 
 def prepost(py__collect_state_pdaf, py__distribute_state_pdaf,
-    py__prepoststep_pdaf, py__next_observation_pdaf, int outflag):
+    py__prepoststep_pdaf, py__next_observation_pdaf):
     """prepost(collect_state, distribute_state, prepoststep, next_observation, outflag) -> int
 
     Run PDAF3 pre/post processing in an externally managed model loop.
@@ -4836,8 +4813,6 @@ def prepost(py__collect_state_pdaf, py__distribute_state_pdaf,
         Callback that returns the number of model steps until the next
         observation time. See
         :func:`pyPDAF.pdaf_c_cb_interface.c__next_observation_pdaf`.
-    outflag : int
-        PDAF status flag supplied to the routine.
 
     Returns
     -------
@@ -4848,6 +4823,7 @@ def prepost(py__collect_state_pdaf, py__distribute_state_pdaf,
     pdaf_cb.distribute_state_pdaf = py__distribute_state_pdaf
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
     pdaf_cb.next_observation_pdaf = py__next_observation_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_prepost(pdaf_cb.c__collect_state_pdaf,
                         pdaf_cb.c__distribute_state_pdaf,
@@ -4855,7 +4831,7 @@ def prepost(py__collect_state_pdaf, py__distribute_state_pdaf,
                         pdaf_cb.c__next_observation_pdaf, &outflag)
     return outflag
 
-def prepost_offline(py__prepoststep_pdaf, int outflag):
+def prepost_offline(py__prepoststep_pdaf):
     """prepost_offline(prepoststep, outflag) -> int
 
     Run PDAF3 offline pre/post processing.
@@ -4869,8 +4845,6 @@ def prepost_offline(py__prepoststep_pdaf, int outflag):
     py__prepoststep_pdaf : Callable
         Callback executed before or after PDAF processing.
         See :func:`pyPDAF.pdaf_c_cb_interface.c__prepoststep_pdaf`.
-    outflag : int
-        PDAF status flag supplied to the routine.
 
     Returns
     -------
@@ -4878,6 +4852,7 @@ def prepost_offline(py__prepoststep_pdaf, int outflag):
         Updated PDAF status flag.
     """
     pdaf_cb.prepoststep_pdaf = py__prepoststep_pdaf
+    cdef int  outflag
     with nogil:
         c__pdaf3_prepost_offline(pdaf_cb.c__prepoststep_pdaf, &outflag)
     return outflag

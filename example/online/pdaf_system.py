@@ -120,7 +120,7 @@ class PDAFsystem:
                                   self.local.init_dim_l_pdaf,
                                   self.obs.init_dim_obs_l_pdafomi,
                                   self.prepost.prepostprocess,
-                                  self.dist.next_observation, status)
+                                  self.dist.next_observation)
 
         assert status == 0, f'ERROR {status} in PDAF_put_state - stopping! (PE {self.pe.mype_ens})'
 

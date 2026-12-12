@@ -5,8 +5,12 @@ import sys
 from traceback import print_exception
 
 import mpi4py
-import mpi4py.MPI
+# MPI is not initialized when mpi4py.MPI is imported, but by PDAF in
+# pyPDAF.init_parallel (or by the user code before). The option has to be
+# set before importing mpi4py.MPI to have an effect. If mpi4py.MPI was
+# already imported by the user code, MPI is already initialized.
 mpi4py.rc.initialize = False
+import mpi4py.MPI
 
 def _append_to_sharedlib_load_path():
     """Ensure the shared libraries in this package can be loaded on Windows.

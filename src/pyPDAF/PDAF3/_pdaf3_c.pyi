@@ -143,7 +143,7 @@ def init_parallel(
     screen : int
         Verbosity flag for PDAF screen output.
     type_parallel : int
-        PDAF3 parallelization strategy selector. (currently not used)
+        PDAF3 parallelization strategy selector.
         Type of parallelization:
             - 0: common setup using task 1 for assimilation
             - 1: setup using separate task 0 for assimilation

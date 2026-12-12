@@ -22,5 +22,13 @@ from .assim import assimilate, assim_offline, \
                    assim_offline_en3dvar_lestkf_nondiagr, \
                    assim_offline_hyb3dvar_estkf_nondiagr, \
                    assim_offline_hyb3dvar_lestkf_nondiagr, \
+                   assimilate_3dvar, assimilate_en3dvar, \
+                   assimilate_en3dvar_estkf, assimilate_en3dvar_lestkf, \
+                   assimilate_hyb3dvar, assimilate_hyb3dvar_estkf, \
+                   assimilate_hyb3dvar_lestkf, \
+                   assim_offline_3dvar, assim_offline_en3dvar, \
+                   assim_offline_en3dvar_estkf, assim_offline_en3dvar_lestkf, \
+                   assim_offline_hyb3dvar, assim_offline_hyb3dvar_estkf, \
+                   assim_offline_hyb3dvar_lestkf, \
                    generate_obs, generate_obs_offline, prepost, prepost_offline
 
